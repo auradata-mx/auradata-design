@@ -81,7 +81,7 @@ function DocsHome({
           <ul className="m-0 grid list-none gap-3 p-0 @2xl:grid-cols-2">
             {tasks.map(({ title, description, href, icon: Icon }) => (
               <li key={href} className="m-0 flex p-0">
-                <Item variant="muted" className="gap-4 rounded-xl p-5" render={<LinkComponent href={href} />}>
+                <Item variant="muted" className="items-start gap-4 rounded-xl p-5" render={<LinkComponent href={href} />}>
                   <ItemMedia>
                     <Icon aria-hidden className="size-5 text-primary" />
                   </ItemMedia>

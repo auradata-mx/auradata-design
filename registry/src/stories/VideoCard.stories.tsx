@@ -38,7 +38,6 @@ export const Default: Story = {
 
 /** Play gives way to the browser's controls, silent and with the focus on the video; at the end the cover comes back. */
 export const Playing: Story = {
-  tags: ['!visual'],
   play: async ({ canvas, canvasElement }) => {
     const node = canvasElement.querySelector('video')!
     canvas.getByRole('button', { name: /^Ver video/ }).focus()

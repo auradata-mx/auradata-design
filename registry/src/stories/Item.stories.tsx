@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
 import { ChevronRightIcon, DatabaseIcon, Share2Icon } from 'lucide-react'
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -80,13 +81,21 @@ export const Variants: Story = {
 
 /** The way into a guide: what the reader wants to do, one line about it, and the whole row as the link. */
 export const Guide: Story = {
+  play: async ({ canvas }) => {
+    // Beside a taller one, a title stays on the line of its icon.
+    for (const link of canvas.getAllByRole('link')) {
+      const icon = link.querySelector('svg')!.getBoundingClientRect()
+      const title = link.querySelector('[data-slot="item-title"]')!.getBoundingClientRect()
+      await expect(Math.abs(icon.top - title.top)).toBeLessThan(6)
+    }
+  },
   render: () => (
     <div className="grid max-w-2xl gap-3 sm:grid-cols-2">
       {[
         { title: 'Compartir un informe con mi equipo', line: 'Por correo o con un enlace de solo lectura.', icon: Share2Icon },
         { title: 'Conectar una base de datos', line: 'PostgreSQL, MySQL o BigQuery.', icon: DatabaseIcon },
       ].map(({ title, line, icon: Icon }) => (
-        <Item key={title} variant="muted" className="gap-4 rounded-xl p-5" render={<a href="#guia" />}>
+        <Item key={title} variant="muted" className="items-start gap-4 rounded-xl p-5" render={<a href="#guia" />}>
           <ItemMedia>
             <Icon aria-hidden className="size-5 text-primary" />
           </ItemMedia>

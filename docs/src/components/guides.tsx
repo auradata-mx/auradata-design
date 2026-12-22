@@ -16,7 +16,7 @@ export function Guides({ children }: { children: ReactNode }) {
 export function Guide({ title, href, icon: Icon, children }: { title: string; href: string; icon: LucideIcon; children: ReactNode }) {
   return (
     <li className="flex">
-      <Item variant="muted" className="gap-4 rounded-xl p-5" render={<Link href={href} />}>
+      <Item variant="muted" className="items-start gap-4 rounded-xl p-5" render={<Link href={href} />}>
         <ItemMedia>
           <Icon aria-hidden className="size-5 text-primary" />
         </ItemMedia>

@@ -45,12 +45,10 @@ function ImageZoom({ src, zoomSrc, alt, className, ...props }: ImageZoomProps) {
         <DialogOverlay className="bg-black/60 dark:bg-black/75" />
         <DialogPrimitive.Popup
           data-slot="image-zoom-content"
-          className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-fit max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl bg-popover text-sm text-popover-foreground shadow-(--elevation-modal) ring-1 ring-foreground/10 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:animate-none"
+          // Centered by its margins, not from the middle of the screen: a box that starts there only gets half of it.
+          className="fixed inset-4 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-fit max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl bg-popover text-sm text-popover-foreground shadow-(--elevation-modal) ring-1 ring-foreground/10 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:animate-none"
         >
-          <div className="flex shrink-0 items-center gap-2 border-b py-2 pr-2 pl-4">
-            <DialogPrimitive.Title data-slot="image-zoom-caption" className="m-0 min-w-0 flex-1 text-sm font-normal text-pretty text-muted-foreground">
-              {alt}
-            </DialogPrimitive.Title>
+          <div className="flex shrink-0 items-center justify-end gap-2 border-b p-2">
             {canEnlarge && (
               <Button variant="ghost" size="sm" onClick={() => setActualSize((value) => !value)}>
                 {actualSize ? "Ajustar a la pantalla" : "Ver a tamaño real"}
@@ -73,9 +71,13 @@ function ImageZoom({ src, zoomSrc, alt, className, ...props }: ImageZoomProps) {
                 const image = event.currentTarget
                 setCanEnlarge(image.naturalWidth > image.clientWidth + 1)
               }}
-              className={cn("m-0 mx-auto block", actualSize ? "max-w-none" : "max-h-[calc(100dvh-6rem)] w-auto max-w-full object-contain")}
+              className={cn("m-0 mx-auto block", actualSize ? "max-w-none" : "max-h-[calc(100dvh-10rem)] w-auto max-w-full object-contain")}
             />
           </div>
+          {/* As wide as the picture, never wider: a long text wraps under it. */}
+          <DialogPrimitive.Title data-slot="image-zoom-caption" className="m-0 w-0 min-w-full shrink-0 border-t px-4 py-3 text-sm font-normal text-pretty text-muted-foreground">
+            {alt}
+          </DialogPrimitive.Title>
         </DialogPrimitive.Popup>
       </DialogPortal>
     </Dialog>

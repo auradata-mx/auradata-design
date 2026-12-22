@@ -28,6 +28,8 @@ export const Default: Story = {
     await waitFor(() => expect(picture.getBoundingClientRect().height).toBeGreaterThan(100))
     await expect(dialog.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight)
     await expect(dialog.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth)
+    // It takes the screen it has, not half of it.
+    await expect(dialog.getBoundingClientRect().width).toBeGreaterThan(Math.min(window.innerWidth * 0.75, 900) - 1)
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     await waitFor(() => expect(trigger).toHaveFocus())
