@@ -49,6 +49,7 @@ npm run build                           # tokens, registry app, registry items (
 npm run storybook -w registry           # catalog on http://localhost:6006
 npm run dev -w docs                     # docs site on http://localhost:3000
 npm run build -w docs                   # docs as static files in docs/out
+npm run audit -w docs                   # opens every page of docs/out: errors and overflow, in light and dark (-- --axe: WCAG AA)
 ```
 
 The docs render the registry components themselves: in `docs`, `@/` resolves to `registry/src` (the docs' own code uses
@@ -110,6 +111,7 @@ items they import, so `registry.json` is never edited by hand.
 
 ```bash
 npm test                                # tokens: values, contrast, assets
+npm test -w docs                        # the exported site (build it first), the skill's catalog and terms
 npm run test:unit -w registry           # the registry generator and the helpers of src/lib
 npm run test:stories -w registry        # every story renders and passes axe (light)
 npm run build-storybook -w registry && npm run test:visual:docker -w registry   # screenshots and axe (dark), as CI
@@ -143,8 +145,9 @@ npx shadcn mcp init --client claude      # the shadcn MCP server searches and in
 npx skills add auradata-mx/auradata-design   # the skill in skills/auradata: which item to use and the brand rules
 ```
 
-The whole docs site is also Markdown at `/llms.txt` and `/llms-full.txt`. `npm test -w docs` checks that the skill's
-catalog (`skills/auradata/references/catalog.md`) lists exactly the items of `registry.json`.
+The whole docs site is also Markdown: `/llms.txt` lists every page as `/docs/<page>.md`, and `/llms-full.txt` has them all.
+`npm test -w docs` (after `npm run build -w docs`) checks that those links open, that no page has a broken link or a second
+`h1`, and that the skill's catalog (`skills/auradata/references/catalog.md`) lists exactly the items of `registry.json`.
 
 ## License
 

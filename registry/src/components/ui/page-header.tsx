@@ -8,12 +8,14 @@ type PageHeaderProps = Omit<React.ComponentProps<"header">, "title"> & {
   description?: React.ReactNode
   /** Buttons on the right, such as "Nuevo informe". */
   actions?: React.ReactNode
+  /** The heading of the title: `h1`, the one of the page. Lower it only where the page already has its own. */
+  titleAs?: "h1" | "h2" | "h3"
   /** Sticks to the top of its scroll container and progressively blurs content passing under it. */
   sticky?: boolean
 }
 
 /** The title of a page, an optional line about it and its main actions. */
-function PageHeader({ title, description, actions, sticky = false, className, children, ...props }: PageHeaderProps) {
+function PageHeader({ title, description, actions, titleAs: Title = "h1", sticky = false, className, children, ...props }: PageHeaderProps) {
   return (
     <header
       data-slot="page-header"
@@ -28,7 +30,7 @@ function PageHeader({ title, description, actions, sticky = false, className, ch
       {sticky && <ProgressiveBlur side="top" tint size="calc(100% + 1.5rem)" blur={12} className="-z-10" />}
       {/* The title takes the room left by the actions and wraps; a single long word breaks instead of overflowing. */}
       <div className="grid min-w-0 flex-1 gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-balance wrap-break-word">{title}</h1>
+        <Title className="text-2xl font-semibold tracking-tight text-balance wrap-break-word">{title}</Title>
         {description && <p className="text-sm text-pretty text-muted-foreground">{description}</p>}
         {children}
       </div>

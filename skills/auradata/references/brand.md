@@ -23,7 +23,7 @@ Messages:
 - **Empty states:** what is missing and the first step. «Aún no hay informes. Crea el primero desde un dataset.»
 - **No blame, no exclamations:** «El correo no es válido», not «¡Escribiste mal tu correo!».
 - **Field errors say how to fix:** «Escribe un correo completo, como ana@empresa.mx.», not «Correo inválido»; «El nombre ya existe. Prueba con otro.», not «¡Error! Nombre duplicado».
-- **Product terms** (AuraData BI): espacio de trabajo, informe (not dashboard), página, gráfica, dataset, conexión.
+- **Product terms**: name things as the interface of the product does, and check them in the app. AuraData BI says tablero (not dashboard or informe), página, gráfico (not gráfica), conjunto de datos (not dataset), área de trabajo (not espacio de trabajo), conexión.
 - **Labels** name the datum, sentence case, no colon: «Nombre del informe». A placeholder is an example, never the label.
 
 ## Color

@@ -36,12 +36,13 @@ El título ocupa el espacio que le dejan las acciones y salta de línea; en una 
 
 ## Props
 
-<ComponentProps file="page-header" type="Pick<PageHeaderProps, 'title' | 'description' | 'actions'>" />
+<ComponentProps file="page-header" type="Pick<PageHeaderProps, 'title' | 'description' | 'actions' | 'titleAs' | 'sticky'>" />
 
 ## Cuándo usarlo
 
 - **Arriba de cada página de la app**, un solo título por página: es el primer bloque de un informe.
 - **A la derecha, el periodo y las acciones**: un `Filter` de periodo y «Compartir», o «Importar» y «Nuevo informe».
+- **Un solo `h1` por página**: si la página ya tiene el suyo (un ejemplo dentro de una guía, un panel), baja el nivel con `titleAs="h2"`.
 - **La acción principal al final**, con `variant="default"`; las demás, `outline`.
 
 ## Cuándo no

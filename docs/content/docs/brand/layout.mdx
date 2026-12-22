@@ -34,14 +34,14 @@ El ancho máximo lo decide el tipo de contenido, no la pantalla. Todos se centra
 | `max-w-3xl` | 768 px | Ajustes y la conversación del chat |
 | `max-w-md` | 448 px | La página 404 |
 | `max-w-sm` | 384 px | El inicio de sesión |
-| Sin límite | Todo el ancho | Las páginas de AuraData BI: el informe usa el espacio |
+| Sin límite | Todo el ancho | Las páginas de AuraData BI: el tablero usa el espacio |
 
 Los textos largos no pasan de unos 70 caracteres: el hero y los encabezados de sección limitan su párrafo con `max-w-140`.
 
 ## Una página de AuraData BI
 
-<div className="not-prose my-6 grid grid-cols-[9rem_1fr] gap-3 rounded-2xl bg-muted p-4" role="img" aria-label="Diagrama: sidebar a la izquierda; a la derecha, la barra superior, el encabezado, filtros, la fila de KPI, dos gráficas y la tabla">
-  <Box label="Sidebar: logo, espacio de trabajo, navegación, usuario" className="row-span-6 h-full" />
+<div className="not-prose my-6 grid grid-cols-[9rem_1fr] gap-3 rounded-2xl bg-muted p-4" role="img" aria-label="Diagrama: sidebar a la izquierda; a la derecha, la barra superior, el encabezado, filtros, la fila de KPI, dos gráficos y la tabla">
+  <Box label="Sidebar: logo, área de trabajo, navegación, usuario" className="row-span-6 h-full" />
   <Box label="Barra superior: breadcrumb y acciones" />
   <Box label="Encabezado: título, descripción, acciones" />
   <Box label="Filtros: periodo y segmentos" />
@@ -49,7 +49,7 @@ Los textos largos no pasan de unos 70 caracteres: el hero y los encabezados de s
     <Box label="KPI" /><Box label="KPI" /><Box label="KPI" />
   </div>
   <div className="grid grid-cols-2 gap-3">
-    <Box label="Gráfica" className="h-20" /><Box label="Gráfica" className="h-20" />
+    <Box label="Gráfico" className="h-20" /><Box label="Gráfico" className="h-20" />
   </div>
   <Box label="Tabla de datos" className="h-16" />
 </div>
@@ -60,7 +60,7 @@ Los textos largos no pasan de unos 70 caracteres: el hero y los encabezados de s
 | Encabezado | [`PageHeader`](/storybook/?path=/story/auradata-page-header--default) | Un solo título por página; las acciones a la derecha |
 | Filtros | [`Filter`](/storybook/?path=/story/auradata-filter--date-default) | Arriba, antes de cualquier número que filtran |
 | KPI | [`KpiCard`](/storybook/?path=/story/blocks-parts-kpi-card--row) | De 3 a 4 en una fila, `gap-4` |
-| Gráficas | [`Chart`](/storybook/?path=/story/auradata-chart--bars) | Dos por fila desde `lg`; una en móvil |
+| Gráficos | [`Chart`](/storybook/?path=/story/auradata-chart--bars) | Dos por fila desde `lg`; uno en móvil |
 | Detalle | [`DataTable`](/storybook/?path=/story/auradata-data-table--default) | Al final: el detalle que explica los números |
 
 Entre bloques, `gap-6`; dentro de una fila, `gap-4`.
