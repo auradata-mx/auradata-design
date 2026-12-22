@@ -1,0 +1,125 @@
+---
+title: Vestir un sitio de Docusaurus
+description: Lleva la marca de AuraData a una documentación hecha con Docusaurus, en claro y en oscuro.
+---
+
+import { Step, Steps } from '@/components/ui/steps'
+
+Con un paquete y una línea de CSS, tu sitio toma los colores, la tipografía, las superficies, el menú, las tablas y las notas de AuraData.
+
+<Steps className="not-prose my-8">
+<Step titleAs="h2" title="Instala los tokens y las fuentes">
+
+```bash
+npm install @auradata/tokens @fontsource/outfit @fontsource/geist-mono
+```
+
+</Step>
+<Step titleAs="h2" title="Impórtalos al inicio de tu CSS">
+
+El archivo que ya tienes en `customCss`, por lo general `src/css/custom.css`:
+
+```css
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/500.css';
+@import '@fontsource/outfit/600.css';
+@import '@fontsource/geist-mono/400.css';
+@import '@auradata/tokens/infima.css';
+
+/* Lo tuyo va después, y gana. */
+```
+
+Borra los colores que trae la plantilla (`--ifm-color-primary` y sus tonos): los nuevos ya están en el paquete.
+
+</Step>
+<Step titleAs="h2" title="Agrega el logotipo y el favicon">
+
+Copia los que uses de `@auradata/tokens/assets/continua` a `static/img` y decláralos en `docusaurus.config.js`. El blanco es para el tema oscuro:
+
+```js
+themeConfig: {
+  navbar: {
+    logo: {
+      alt: 'AuraData',
+      src: 'img/horizontal-color.svg',
+      srcDark: 'img/horizontal-blanco.svg',
+    },
+  },
+},
+```
+
+</Step>
+</Steps>
+
+## Lo que las variables no alcanzan
+
+`infima.css` solo trae variables. Copia estas reglas para cumplir también las de [Documentación](/docs/brand/documentacion/): ancho de lectura, enlaces subrayados, tablas sin marcos, pasos con número y notas sin mayúsculas.
+
+```css title="src/css/custom.css"
+.markdown > :is(p, ul, ol) {
+  max-width: 70ch;
+}
+.markdown :is(p, li, td) > a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.markdown table {
+  display: table;
+  width: 100%;
+}
+.markdown table :is(th, td) {
+  border: 0;
+  text-align: left;
+  vertical-align: top;
+}
+.markdown table tr {
+  border-top: 0;
+  border-bottom: 1px solid var(--ifm-table-border-color);
+}
+
+.markdown > ol {
+  padding-left: 0;
+  list-style: none;
+}
+.markdown > ol > li {
+  position: relative;
+  margin-top: 1rem;
+  padding-left: 2.75rem;
+}
+.markdown > ol > li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--ifm-menu-color-background-active);
+  color: var(--ifm-menu-color-active);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.theme-admonition [class*='admonitionHeading'] {
+  text-transform: none;
+}
+
+@media (max-width: 996px) {
+  /* Una tabla ancha se desplaza dentro de sí misma, nunca la página. */
+  .markdown table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+```
+
+## Qué trae el paquete
+
+- **La marca**: el primario con sus tonos, los enlaces y los cuatro estados.
+- **La lectura**: texto principal y secundario, encabezados, código, citas y líneas.
+- **La navegación**: la barra con una línea fina en lugar de sombra, el menú lateral, los menús desplegables, el buscador y el pie.
+- **Las notas**: un fondo suave de su color, sin barra lateral.
+
+Cada texto pasa WCAG AA sobre su fondo en los dos temas; lo comprueban las pruebas del paquete. Para cambiar un color en oscuro, escríbelo como enseña Docusaurus, en `[data-theme='dark']`. Los fondos y los neutros van en `html[data-theme='dark']`, porque ahí los pone Infima.

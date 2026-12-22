@@ -523,36 +523,111 @@ function tailwindCss(light) {
   return HEADER + block('@theme', entries);
 }
 
+/**
+ * The variables Infima sets again on `html[data-theme='dark']`: that selector outweighs `[data-theme='dark']`, so ours
+ * go there too. The others stay on `[data-theme='dark']`, where a site overrides them as the Docusaurus docs teach.
+ */
+const INFIMA_DARK =
+  /^--ifm-(background-(surface-)?color|color-content(-secondary)?|color-emphasis-\d+|code-background|hover-overlay|table-stripe-background|toc-border-color|color-\w+-contrast-(back|fore)ground)$/;
+
+const INFIMA_STATUS = { success: 'success', info: 'info', warning: 'warning', danger: 'error' };
+
+/** A Docusaurus site: page, bar, menu, tables, notes and code, light and dark. Only variables, no rules. */
 function infimaCss(light, dark) {
-  const shades = [
-    ['dark', 'black 10%'],
-    ['darker', 'black 15%'],
-    ['darkest', 'black 30%'],
-    ['light', 'white 10%'],
-    ['lighter', 'white 15%'],
-    ['lightest', 'white 30%'],
-  ].map(([shade, mix]) => [`--ifm-color-primary-${shade}`, `color-mix(in srgb, var(--ifm-color-primary), ${mix})`]);
-  const themed = (tokens) => [
-    ['--ifm-color-primary', tokens['color-primary']],
-    ['--ifm-link-color', tokens['color-link']],
-    ['--ifm-color-success', tokens['color-success']],
-    ['--ifm-color-warning', tokens['color-warning']],
-    ['--ifm-color-danger', tokens['color-error']],
-    ['--ifm-background-color', tokens['color-bg-container']],
-    ['--ifm-font-color-base', tokens['color-text']],
-    ['--ifm-color-emphasis-300', tokens['color-border']],
-  ];
+  const shades = ['primary', ...Object.keys(INFIMA_STATUS)].flatMap((name) =>
+    [
+      ['dark', 'black 10%'],
+      ['darker', 'black 15%'],
+      ['darkest', 'black 30%'],
+      ['light', 'white 10%'],
+      ['lighter', 'white 15%'],
+      ['lightest', 'white 30%'],
+    ].map(([shade, mix]) => [`--ifm-color-${name}-${shade}`, `color-mix(in srgb, var(--ifm-color-${name}), ${mix})`]),
+  );
+  const themed = (tokens) => {
+    const color = (name) => tokens[`color-${name}`];
+    const [text, secondary, border] = [color('text'), color('text-secondary'), color('border')];
+    const note = (name, background) => [
+      [`--ifm-color-${name}-contrast-background`, background],
+      [`--ifm-color-${name}-contrast-foreground`, text],
+    ];
+    return [
+      ['--ifm-color-primary', color('primary')],
+      ['--ifm-link-color', color('link')],
+      ...Object.entries(INFIMA_STATUS).map(([name, aura]) => [`--ifm-color-${name}`, color(aura)]),
+      // Surfaces and text
+      ['--ifm-background-color', color('bg-container')],
+      ['--ifm-background-surface-color', color('bg-elevated')],
+      ['--ifm-hover-overlay', color('fill-secondary')],
+      ['--ifm-color-content', text],
+      ['--ifm-color-content-secondary', secondary],
+      ['--ifm-font-color-base', text],
+      ['--ifm-font-color-secondary', secondary],
+      ['--ifm-heading-color', text],
+      // The neutrals Infima takes everything else from: borders up to 400, text from 600
+      ...[
+        [0, 'bg-container'], [100, 'bg-layout'], [200, 'border-secondary'], [300, 'border'], [400, 'border-field'], [500, 'border-control'],
+        [600, 'text-tertiary'], [700, 'text-secondary'], [800, 'text-secondary'], [900, 'text'], [1000, 'text'],
+      ].map(([step, name]) => [`--ifm-color-emphasis-${step}`, color(name)]),
+      // The bar and its menus: a hairline instead of a shadow
+      ['--ifm-navbar-background-color', color('bg-container')],
+      ['--ifm-navbar-shadow', `0 1px 0 0 ${border}`],
+      ['--ifm-navbar-link-color', text],
+      ['--ifm-navbar-link-hover-color', color('link')],
+      ['--ifm-navbar-search-input-background-color', color('fill-secondary')],
+      ['--ifm-navbar-search-input-color', text],
+      ['--ifm-navbar-search-input-placeholder-color', secondary],
+      ['--ifm-dropdown-background-color', color('bg-elevated')],
+      ['--ifm-dropdown-hover-background-color', color('fill-accent')],
+      ['--ifm-dropdown-link-color', text],
+      // The sidebar: the page you are on wears a wash of the brand
+      ['--ifm-menu-color', secondary],
+      ['--ifm-menu-color-active', color('info-700')],
+      ['--ifm-menu-color-background-active', color('info-50')],
+      ['--ifm-menu-color-background-hover', color('fill-secondary')],
+      ['--ifm-toc-border-color', border],
+      ['--ifm-toc-link-color', secondary],
+      // Tables: lines between rows and nothing else
+      ['--ifm-table-border-color', border],
+      ['--ifm-table-head-color', secondary],
+      ['--ifm-hr-background-color', border],
+      ['--ifm-blockquote-border-color', border],
+      ['--ifm-blockquote-color', secondary],
+      ['--ifm-code-background', color('fill-secondary')],
+      ['--docusaurus-highlighted-code-line-bg', color('info-100')],
+      // Notes: a wash of their color
+      ...note('primary', color('info-50')),
+      ...note('secondary', color('fill-secondary')),
+      ...Object.entries(INFIMA_STATUS).flatMap(([name, aura]) => note(name, color(`${aura}-50`))),
+      ['--ifm-footer-background-color', color('bg-layout')],
+      ['--ifm-footer-link-color', secondary],
+      ['--ifm-footer-title-color', text],
+    ];
+  };
+  const darkEntries = [...themed(dark), ['--ifm-table-stripe-background', 'transparent']];
   return (
     HEADER +
+    '/* A Docusaurus site: import it first in the customCss file, so your own rules win. */\n' +
     block(':root', [
       ...themed(light),
       ...shades,
+      ['--ifm-table-stripe-background', 'transparent'],
+      ['--ifm-table-head-font-weight', '500'],
+      ['--ifm-alert-shadow', 'none'],
+      ['--ifm-alert-border-width', '0px'],
+      ['--ifm-alert-border-left-width', '0px'],
+      ['--ifm-alert-border-radius', light['radius-lg']],
       ['--ifm-font-family-base', light['font-sans']],
       ['--ifm-font-family-monospace', light['font-mono']],
+      ['--ifm-heading-font-weight', light['font-weight-strong']],
       ['--ifm-global-radius', light['radius-md']],
+      ['--ifm-code-border-radius', light['radius-sm']],
+      ['--ifm-pre-border-radius', light['radius-lg']],
     ]) +
     '\n' +
-    block("[data-theme='dark']", themed(dark))
+    block("[data-theme='dark']", darkEntries.filter(([name]) => !INFIMA_DARK.test(name))) +
+    "\n/* Infima sets these on html[data-theme='dark']: the same weight, or its own dark theme would win. */\n" +
+    block("html[data-theme='dark']", darkEntries.filter(([name]) => INFIMA_DARK.test(name)))
   );
 }
 

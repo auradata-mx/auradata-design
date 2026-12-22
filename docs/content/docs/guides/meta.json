@@ -2,6 +2,7 @@
   "title": "Recursos",
   "pages": [
     "index",
+    "docusaurus",
     "agregar-un-componente"
   ]
 }
