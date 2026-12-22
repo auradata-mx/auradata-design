@@ -11,7 +11,7 @@ export default function ImageZoomBeside() {
             Arriba están los periodos que más se usan. Debajo, el calendario, para marcar cualquier rango con dos clics.
           </p>
         </div>
-        <ImageZoom src="/demo/periodo.jpg" alt="El filtro de periodo, con sus atajos y el calendario" className="w-48" />
+        <ImageZoom src="/demo/periodo.jpg" width={552} height={928} alt="El filtro de periodo, con sus atajos y el calendario" className="w-48" />
       </div>
     </div>
   );

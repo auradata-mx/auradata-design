@@ -8,14 +8,14 @@ import { Step, Steps } from '@/components/ui/steps'
 Con un paquete y una línea de CSS, tu sitio toma los colores, la tipografía, las superficies, el menú, las tablas y las notas de AuraData.
 
 <Steps className="not-prose my-8">
-<Step titleAs="h2" title="Instala los tokens y las fuentes">
+<Step id="instalar" className="scroll-mt-24" titleAs="h2" title="Instala los tokens y las fuentes">
 
 ```bash
 npm install @auradata/tokens @fontsource/outfit @fontsource/geist-mono
 ```
 
 </Step>
-<Step titleAs="h2" title="Impórtalos al inicio de tu CSS">
+<Step id="importar" className="scroll-mt-24" titleAs="h2" title="Impórtalos al inicio de tu CSS">
 
 El archivo que ya tienes en `customCss`, por lo general `src/css/custom.css`:
 
@@ -32,7 +32,7 @@ El archivo que ya tienes en `customCss`, por lo general `src/css/custom.css`:
 Borra los colores que trae la plantilla (`--ifm-color-primary` y sus tonos): los nuevos ya están en el paquete.
 
 </Step>
-<Step titleAs="h2" title="Agrega el logotipo y el favicon">
+<Step id="logotipo" className="scroll-mt-24" titleAs="h2" title="Agrega el logotipo y el favicon">
 
 Copia los que uses de `@auradata/tokens/assets/continua` a `static/img` y decláralos en `docusaurus.config.js`. El blanco es para el tema oscuro:
 

@@ -2,7 +2,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
-type StepsProps = React.ComponentProps<"ol">
+type StepsProps = Omit<React.ComponentProps<"ol">, "reversed" | "type">
 
 /** Instructions in order. For the progress of a form in several parts, use `Stepper`. */
 function Steps({ className, start = 1, style, ...props }: StepsProps) {

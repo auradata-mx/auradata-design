@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'No encontramos esta página' };
 /** out/404.html: nginx answers with it for every address that does not exist. */
 export default function NotFound() {
   return (
-    <HomeLayout {...baseOptions()}>
+    <HomeLayout {...baseOptions()} searchToggle={{ enabled: false }}>
       <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-10 px-6 py-16 md:py-24">
         <div className="grid gap-4">
           <p className="font-mono text-sm text-muted-foreground">Error 404</p>

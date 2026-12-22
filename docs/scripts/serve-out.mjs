@@ -18,7 +18,7 @@ export async function serveOut() {
   const server = createServer((request, response) => {
     const file = path.join(out, decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
     const found = [file, path.join(file, 'index.html'), `${file}.html`].find(isFile);
-    const type = TYPES[path.extname(found ?? '.html')] ?? 'application/octet-stream';
+    const type = TYPES[path.extname(found ?? '404.html')] ?? 'application/octet-stream';
     response.writeHead(found ? 200 : 404, { 'content-type': type.startsWith('text/') ? `${type}; charset=utf-8` : type });
     response.end(readFileSync(found ?? path.join(out, '404.html')));
   });

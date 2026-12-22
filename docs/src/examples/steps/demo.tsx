@@ -10,7 +10,7 @@ export default function StepsDemo() {
       </Step>
       <Step title="Elige «Este año»">
         <p>También puedes marcar dos días en el calendario.</p>
-        <ImageZoom src="/demo/periodo.jpg" alt="El filtro de periodo abierto en «Este mes»" className="w-48" />
+        <ImageZoom src="/demo/periodo.jpg" width={552} height={928} alt="El filtro de periodo abierto en «Este mes»" className="w-48" />
       </Step>
       <Step title="Cierra el filtro">
         <p>Los indicadores, las gráficas y la tabla ya muestran el periodo nuevo.</p>

@@ -16,6 +16,8 @@ type VideoCardProps = Omit<React.ComponentProps<"figure">, "title"> & {
   captions: string
   captionsLang?: string
   captionsLabel?: string
+  /** When the video or its captions live on another origin that allows it (CORS): `"anonymous"`. */
+  crossOrigin?: "anonymous" | "use-credentials"
   /** How long it is, as text: «0:42». Keep it under a minute. */
   duration?: string
   /** Plays while the mouse is over it. Never on touch screens nor with reduced motion. */
@@ -31,6 +33,7 @@ function VideoCard({
   captions,
   captionsLang = "es",
   captionsLabel = "Español",
+  crossOrigin,
   duration,
   preview = true,
   className,
@@ -82,6 +85,7 @@ function VideoCard({
           ref={video}
           src={src}
           poster={poster}
+          crossOrigin={crossOrigin}
           aria-label={title}
           preload="none"
           muted

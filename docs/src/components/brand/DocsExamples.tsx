@@ -177,7 +177,7 @@ export function PictureExample() {
             imagen para verla en grande.
           </p>
         </div>
-        <ImageZoom src="/demo/periodo.jpg" alt="El filtro de periodo, con sus atajos y el calendario" className="w-44" />
+        <ImageZoom src="/demo/periodo.jpg" width={552} height={928} alt="El filtro de periodo, con sus atajos y el calendario" className="w-44" />
       </div>
     </div>
   );

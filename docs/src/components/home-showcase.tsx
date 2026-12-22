@@ -7,11 +7,10 @@ import { KpiCard } from '@/components/blocks/kpi-card';
 import { Button } from '@/components/ui/button';
 import { LineChart } from '@/components/ui/cartesian-chart';
 import { DonutChart } from '@/components/ui/donut-chart';
-import { Filter, presetRange } from '@/components/ui/filter';
+import { Filter } from '@/components/ui/filter';
 import { PageHeader } from '@/components/ui/page-header';
 import { formatCompact, formatCurrency } from '@/lib/format';
 
-const TODAY = new Date(2026, 10, 21);
 const REGIONS = [
   { value: 'norte', label: 'Norte', share: 0.38 },
   { value: 'centro', label: 'Centro', share: 0.34 },
@@ -46,11 +45,10 @@ export function HomeShowcase() {
         <PageHeader
           titleAs="h2"
           title="Ventas"
-          description="Un ejemplo en vivo: filtra por región y mira cómo cambian las ventas."
+          description="Noviembre de 2026, en vivo: filtra por región y mira cómo cambian las ventas."
         />
         <div className="flex flex-wrap gap-2">
           <Filter type="select" title="Región" options={REGIONS} value={regions} onValueChange={setRegions} />
-          <Filter type="date" today={TODAY} defaultValue={presetRange('this-month', TODAY)} />
         </div>
         <div className="grid gap-4 *:min-w-0 @2xl:grid-cols-3">
           <KpiCard label="Ventas del mes" value={pesosShort(4_240_000 * share)} change={0.019} comparison="vs. octubre" trend={months.map(({ ventas }) => ventas)} />

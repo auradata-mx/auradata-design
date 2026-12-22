@@ -100,6 +100,11 @@ html > body[data-scroll-locked] {
   #nd-docs-layout {
     display: block !important;
   }
+  [data-slot='collapsible-content'] {
+    height: auto !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
   .prose :is(pre, figure, table, li) {
     break-inside: avoid;
   }
