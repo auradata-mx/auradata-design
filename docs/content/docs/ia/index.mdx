@@ -3,14 +3,16 @@ title: Herramientas para IA
 description: El registro, el servidor MCP, la skill y las docs en Markdown para que un agente construya con AuraData.
 ---
 
+import { PlugIcon, SquareTerminalIcon, WandSparklesIcon } from 'lucide-react'
+
 Un agente de IA (Claude Code, Cursor, Codex, VS Code, OpenCode) construye con AuraData igual que una persona: instala los
 componentes del registro y sigue las reglas de la marca. Estas herramientas le dan ambas cosas.
 
-<Cards>
-  <Card title="CLI y registro" href="/docs/ia/cli" description="Declara el registro @auradata y busca, revisa e instala componentes por nombre." />
-  <Card title="MCP" href="/docs/ia/mcp" description="El servidor MCP de shadcn: el agente busca e instala del registro desde el chat." />
-  <Card title="Skill" href="/docs/ia/skills" description="Las reglas de AuraData para el agente: qué componente usar, la voz, el color y los estados." />
-</Cards>
+<Guides>
+  <Guide title="CLI y registro" href="/docs/ia/cli/" icon={SquareTerminalIcon}>Declara el registro @auradata y busca, revisa e instala componentes por nombre.</Guide>
+  <Guide title="MCP" href="/docs/ia/mcp/" icon={PlugIcon}>El agente busca e instala del registro desde el chat.</Guide>
+  <Guide title="Skill" href="/docs/ia/skills/" icon={WandSparklesIcon}>Qué componente usar, la voz, el color, los estados y la documentación.</Guide>
+</Guides>
 
 ## Docs en Markdown
 
@@ -18,7 +20,7 @@ Todo el sitio está también en Markdown, para pegarlo en un chat o dárselo a u
 
 | Archivo | Contenido |
 | --- | --- |
-| [`/llms.txt`](/llms.txt) | El índice: cada página con su enlace y su descripción |
+| [`/llms.txt`](/llms.txt) | El índice: cada página con su descripción y el enlace a su Markdown (`/docs/….md`) |
 | [`/llms-full.txt`](/llms-full.txt) | Todas las páginas completas en un solo archivo |
 
 ## Por dónde empezar

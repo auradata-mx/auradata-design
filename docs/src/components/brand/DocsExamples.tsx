@@ -142,7 +142,7 @@ export function NoteExample() {
         <div className="border border-l-4 border-info-300 border-l-info-600 p-4 text-sm">
           <p className="font-bold tracking-wide uppercase">Nota importante</p>
           <p className="mt-1">
-            Quien reciba el enlace necesita una cuenta. Si no la tiene, <span className="text-primary">invítalo primero</span>.
+            Quien reciba el enlace necesita una cuenta. Si no la tiene, <span className="text-info-700">invítalo primero</span>.
           </p>
         </div>
       </Dont>

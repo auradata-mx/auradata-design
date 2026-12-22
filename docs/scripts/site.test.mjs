@@ -98,3 +98,16 @@ test('no internal link is broken, and every anchor exists', () => {
   }
   assert.deepEqual([...broken], []);
 });
+
+test('every component page has its picture for the catalog, light and dark', () => {
+  const components = pages.map(({ url }) => url.match(/^\/docs\/components\/([^/]+)\/$/)?.[1]).filter(Boolean);
+  assert.ok(components.length > 70, `only ${components.length} component pages`);
+  const missing = components.flatMap((name) => ['light', 'dark'].map((theme) => `previews/${name}-${theme}.webp`)).filter((file) => !existsSync(path.join(out, file)));
+  assert.deepEqual(missing, [], 'run `node docs/scripts/capture-previews.mjs`');
+});
+
+test('the catalog shows every component page', () => {
+  const catalog = pages.find(({ url }) => url === '/docs/components/').html;
+  const components = pages.map(({ url }) => url).filter((url) => /^\/docs\/components\/[^/]+\/$/.test(url));
+  assert.deepEqual(components.filter((url) => !catalog.includes(`src="/previews/${url.split('/')[3]}-light.webp"`)), []);
+});

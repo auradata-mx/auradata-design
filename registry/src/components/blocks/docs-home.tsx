@@ -51,7 +51,7 @@ function DocsHome({
   const id = React.useId()
   return (
     <div data-slot="docs-home" className={cn("@container w-full text-foreground", className)} {...props}>
-      <div className="mx-auto grid max-w-6xl gap-16 px-6 py-12 @3xl:gap-24 @3xl:py-20">
+      <div className="mx-auto grid max-w-6xl gap-16 px-6 py-12 *:min-w-0 @3xl:gap-24 @3xl:py-20">
         <header className="grid justify-items-start gap-6">
           <h1 className="m-0 max-w-3xl text-4xl font-semibold tracking-tight text-balance @3xl:text-6xl @3xl:leading-[1.05]">{title}</h1>
           <p className="m-0 max-w-140 text-lg text-pretty text-muted-foreground @3xl:text-xl">{description}</p>

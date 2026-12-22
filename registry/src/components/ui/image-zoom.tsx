@@ -64,7 +64,7 @@ function ImageZoom({ src, zoomSrc, alt, className, ...props }: ImageZoomProps) {
           <div
             // At its real size the picture is larger than the screen: the arrow keys move it.
             {...(actualSize && { tabIndex: 0, role: "region", "aria-label": "Imagen a tamaño real" })}
-            className={cn("min-h-0", actualSize ? "overflow-auto outline-offset-[-2px]" : "overflow-hidden")}
+            className={cn("min-h-0 bg-muted", actualSize ? "overflow-auto outline-offset-[-2px]" : "overflow-hidden")}
           >
             <img
               src={zoomSrc ?? src}
@@ -73,7 +73,7 @@ function ImageZoom({ src, zoomSrc, alt, className, ...props }: ImageZoomProps) {
                 const image = event.currentTarget
                 setCanEnlarge(image.naturalWidth > image.clientWidth + 1)
               }}
-              className={cn("m-0 block", actualSize ? "max-w-none" : "max-h-[calc(100dvh-6rem)] w-auto max-w-full object-contain")}
+              className={cn("m-0 mx-auto block", actualSize ? "max-w-none" : "max-h-[calc(100dvh-6rem)] w-auto max-w-full object-contain")}
             />
           </div>
         </DialogPrimitive.Popup>

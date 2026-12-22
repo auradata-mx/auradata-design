@@ -4,6 +4,7 @@ import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import type { ComponentPropsWithoutRef } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { storybookUrl } from '@docs/lib/shared';
+import { Guide, Guides, SectionGuides } from '@docs/components/guides';
 import { ComponentInstall, ComponentPreview, ComponentProps, StorybookLink } from '@docs/components/component-docs';
 
 /**
@@ -32,6 +33,10 @@ export function getMDXComponents(components?: MDXComponents) {
     ComponentPreview,
     ComponentProps,
     StorybookLink,
+    // Registered, not imported by the page: the search index writes their name, and an imported one is minified.
+    Guide,
+    Guides,
+    SectionGuides,
     ...components,
   } satisfies MDXComponents;
 }

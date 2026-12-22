@@ -27,6 +27,11 @@ html > body[data-scroll-locked] {
   --color-fd-primary: color-mix(in srgb, var(--primary) 85%, black);
 }
 
+/* The active tab of an example reads 4.48:1 in dark with the plain primary: a touch lighter passes. */
+.dark [role='tab'] {
+  --color-fd-primary: color-mix(in srgb, var(--primary) 85%, white);
+}
+
 /* Tighten the github-light / github-dark Shiki tokens that dip below 4.5:1 on AuraData surfaces. */
 .shiki span[style*='--shiki-light:#E36209' i] {
   --shiki-light: #b34700 !important;
@@ -42,4 +47,60 @@ html > body[data-scroll-locked] {
 }
 .shiki span[style*='--shiki-dark:#6A737D' i] {
   --shiki-dark: #8b949e !important;
+}
+
+/* --- Reading: the rules of /docs/brand/documentacion --------------------------------------------------------------- */
+
+/* Lines of a length that reads well; pictures, tables, examples and code use the whole column. */
+.prose > :is(p, ul, ol):not(:has(img)) {
+  max-width: 70ch;
+}
+.prose :is(h2, h3) {
+  text-wrap: balance;
+}
+
+/* Tables compare: lines between rows and nothing else. */
+.prose :where(table):not(:where(.not-prose *)) {
+  border: 0;
+  border-radius: 0;
+  background: none;
+
+  & th {
+    background: none;
+    color: var(--muted-foreground);
+    font-weight: 500;
+    vertical-align: bottom;
+  }
+  & :is(th, td) {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  & :is(th, td):first-child {
+    padding-inline-start: 0;
+  }
+  & :is(th, td):last-child {
+    padding-inline-end: 0;
+  }
+}
+
+/* On paper: the page alone (print.tsx takes off the dark theme and opens what is folded). */
+@media print {
+  /* The room of the sidebar is as tall as the screen: left there, the first sheet comes out blank. */
+  [data-sidebar-placeholder],
+  [data-sidebar-panel],
+  #nd-sidebar,
+  #nd-toc,
+  #nd-subnav,
+  #nd-nav,
+  [data-toc-popover],
+  a[href*='github.com'][href*='/blob/'] {
+    display: none !important;
+  }
+  #nd-docs-layout {
+    display: block !important;
+  }
+  .prose :is(pre, figure, table, li) {
+    break-inside: avoid;
+  }
 }

@@ -14,7 +14,7 @@ export default function ResizableDemo() {
       <ResizablePanel defaultSize="45%" minSize="20%">
         <div className="flex h-full flex-col gap-2 p-4">
           <span className="text-xs font-medium text-muted-foreground">Editor</span>
-          <pre className="font-mono text-sm">
+          <pre className="font-mono text-sm whitespace-pre-wrap">
             {'SELECT region, SUM(total) AS ventas\nFROM pedidos_2026\nGROUP BY region\nORDER BY ventas DESC;'}
           </pre>
         </div>

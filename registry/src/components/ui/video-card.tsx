@@ -40,6 +40,14 @@ function VideoCard({
   const play = React.useRef<HTMLButtonElement>(null)
   const [started, setStarted] = React.useState(false)
   const [previewing, setPreviewing] = React.useState(false)
+  const returnFocus = React.useRef(false)
+
+  // At the end the button is back: whoever was on the video goes on from it.
+  React.useEffect(() => {
+    if (started || !returnFocus.current) return
+    returnFocus.current = false
+    play.current?.focus()
+  }, [started])
 
   const startPreview = () => {
     if (!preview || started || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return
@@ -81,10 +89,9 @@ function VideoCard({
           loop={previewing}
           controls={started}
           onEnded={() => {
-            const focused = document.activeElement === video.current
+            returnFocus.current = document.activeElement === video.current
             setStarted(false)
             reset()
-            if (focused) requestAnimationFrame(() => play.current?.focus())
           }}
           className="m-0 block aspect-video w-full object-cover outline-offset-[-2px]"
         >

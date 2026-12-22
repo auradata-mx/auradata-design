@@ -1,5 +1,5 @@
 // Opens every page of the exported site and reports what a reader would find broken: errors in the console (a failed
-// hydration, a missing file) and pages wider than the screen, at 390, 1024 and 1440 px in light and dark.
+// hydration, a missing file) and pages wider than the screen, at 390, 1024 and 1440 px in light and dark. One is printed.
 //
 //   npm run build -w docs && npm run audit -w docs                 the whole site, about a minute
 //   npm run audit -w docs -- --axe [--only /docs/brand]            also WCAG AA (contrast, names, roles) with axe
@@ -67,6 +67,22 @@ async function worker() {
 }
 
 await Promise.all(Array.from({ length: Number(args.workers) }, worker));
+
+// On paper, from the dark theme: the text is dark and starts on the first sheet (a tall leftover pushes it to the next).
+if ('/docs/brand/voz/'.startsWith(args.only)) {
+  const page = await browser.newPage({ colorScheme: 'dark', viewport: { width: 1280, height: 900 } });
+  await page.goto(`${base}/docs/brand/voz/`, { waitUntil: 'load' });
+  await page.waitForFunction(() => document.documentElement.classList.contains('dark'));
+  await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
+  const paper = await page.evaluate(() => {
+    window.dispatchEvent(new Event('beforeprint'));
+    const luminance = (color) => { const context = document.createElement('canvas').getContext('2d'); context.fillStyle = color; context.fillRect(0, 0, 1, 1); return context.getImageData(0, 0, 1, 1).data[0]; };
+    const leftovers = [...document.querySelector('#nd-docs-layout').children].filter((node) => !node.querySelector('h1') && node.getBoundingClientRect().height > 1 && getComputedStyle(node).visibility !== 'hidden');
+    return { text: luminance(getComputedStyle(document.querySelector('h1')).color), leftovers: leftovers.map((node) => node.id || node.outerHTML.slice(0, 80)) };
+  });
+  if (paper.text > 60) problems.push('/docs/brand/voz/  print: the text is not dark');
+  for (const leftover of paper.leftovers) problems.push(`/docs/brand/voz/  print: ${leftover} takes room on paper`);
+}
 await browser.close();
 close();
 
