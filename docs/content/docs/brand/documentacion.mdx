@@ -1,0 +1,96 @@
+---
+title: Documentación
+description: Cómo se organiza, se escribe y se ilustra la documentación de un producto de AuraData.
+---
+
+import {
+  EntryExample, FoldedExample, NoteExample, OpeningExample, PictureExample, SearchExample, StepsExample, TableExample, VideoExample,
+} from '@docs/components/brand/DocsExamples'
+
+Una buena guía deja a la persona con su tarea hecha en pocos minutos. Estas reglas salieron de rediseñar una documentación completa y sirven para cualquier producto.
+
+## Entra por la tarea
+
+<EntryExample />
+
+- **Nombra lo que la persona quiere hacer**, con un verbo. Las partes del producto son el nombre que le damos nosotros.
+- **La portada enseña el producto en grande**, con un solo buscador y un solo primer paso. El bloque [`docs-home`](/docs/blocks/docs-home/) ya viene así.
+- **La primera página de una sección presenta sus guías** con un ícono y una línea, nunca con una tabla de enlaces.
+- **Cada tema tiene una página principal** y las demás la enlazan. Si una página crece demasiado, divídela por uso.
+- **El inicio rápido lo termina cualquiera**: ningún paso pide ser administrador.
+- **Una página que cambia de sección conserva su dirección.** Hay enlaces a ella que no ves.
+
+## Di primero qué se consigue
+
+<OpeningExample />
+
+- **El primer párrafo dice qué consigue quien lee**, no qué contiene la página.
+- **Los párrafos miden unos 70 caracteres de ancho.** Las imágenes, las tablas y el código usan toda la columna.
+- **Cita los nombres de la app entre «»**, tal como aparecen en pantalla. Compruébalos en la app, no de memoria (ver [Voz](/docs/brand/voz/#términos-de-producto)).
+
+## Una tabla es para comparar
+
+<TableExample />
+
+- **Si no compara nada, es una lista.**
+- **Líneas entre filas y nada más.** Los marcos alrededor de cada celda compiten con el texto.
+
+## Los pasos se numeran
+
+<StepsExample />
+
+- **El número a la vista y lo suyo debajo**: el texto, la captura o el código de ese paso. Usa [`Steps`](/docs/components/steps/).
+- **Una acción por paso**, con el verbo al inicio.
+- **Lo que casi nadie necesita va plegado**, con un título que diga para quién es:
+
+<FoldedExample />
+
+## Las notas no gritan
+
+<NoteExample />
+
+- **Una nota es un fondo suave de su color**, sin barra lateral ni mayúsculas.
+- **Agrupa con superficies**, no con marcos.
+- **Un enlace dentro de un texto lleva subrayado**: el color solo no basta para distinguirlo.
+
+## Cada captura junto a su texto
+
+<PictureExample />
+
+- **Una captura estrecha va al lado de lo que explica.** Decide el ancho de la columna (`@container`), no el de la ventana: con el menú lateral abierto, la columna es más angosta que en una tableta.
+- **Todas se abren en grande** con [`ImageZoom`](/docs/components/image-zoom/).
+- **Todas se toman igual**: datos de demostración bien diseñados, la misma ventana, el mismo tema y un script que las repite cuando la app cambia.
+
+## Un video, una tarea
+
+<VideoExample />
+
+- **Menos de un minuto, sin sonido** y con subtítulos en un archivo aparte.
+- **Solo carga la portada** hasta que alguien lo reproduce, y no se mueve solo con `prefers-reduced-motion`. [`VideoCard`](/docs/components/video-card/) ya lo cumple.
+- **Acompaña a los pasos escritos**, nunca los reemplaza.
+
+## Buscar y encontrar
+
+<SearchExample />
+
+- **Un resultado por página**, con la parte que coincide.
+- **Se encuentra sin acentos**: «edicion» y «edición» dan lo mismo.
+- **Las guías van antes que la referencia.** Al volver, la lista conserva su lugar.
+- **Una referencia larga lleva un índice que se filtra al escribir**, como el de los [componentes](/docs/components/).
+
+## Rápida, y también en papel
+
+- **Una guía no descarga lo pesado de otra sección.** Un explorador de API cargado en todas las páginas puede triplicar el peso de cada guía.
+- **El contenido principal no se carga en diferido** si la página ya llegó dibujada del servidor: se queda en blanco un instante.
+- **Impresa, sale en negro sobre blanco** y con lo plegado abierto.
+
+## Antes de publicar
+
+- Todas las páginas abiertas a 390, 1024 y 1440 px, en claro y en oscuro.
+- Cero errores en la consola, cero desbordes y cero enlaces rotos.
+- Contraste AA en los dos temas, también dentro de las notas y del código.
+- Todo se alcanza con el teclado y el foco se ve.
+- Un solo `h1` por página.
+- La página 404 habla el idioma del sitio y ofrece el buscador y las secciones.
+
+Si tu sitio usa Docusaurus, empieza por [vestirlo con los tokens](/docs/guides/docusaurus/).

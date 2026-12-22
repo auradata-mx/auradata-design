@@ -1,15 +1,17 @@
 ---
 name: auradata
-description: "Trigger: building or editing UI in a React app that uses AuraData, the @auradata shadcn registry or the AuraData brand. Install, pick and use AuraData components with its brand rules."
+description: "Trigger: building or editing UI in a React app that uses AuraData, the @auradata shadcn registry or the AuraData brand; or writing product documentation for AuraData (guides, help center, tutorials, a Docusaurus site). Install, pick and use AuraData components with its brand and documentation rules."
 license: MIT
 metadata:
   author: "auradata-mx"
-  version: "1.0"
+  version: "1.1"
 ---
 
 ## Activation Contract
 
 Load this skill when you build or change UI in a React app that installs items from the AuraData registry (`@auradata/<item>`, `https://design.auradata.mx/r/<item>.json`, `auradata-mx/auradata-design/<item>`) or must follow the AuraData brand: screens, forms, reports, dashboards, charts, empty/error states, UI copy.
+
+Load it too when you write or design the documentation of an AuraData product, whatever it is built with: guides, tutorials, captures, a docs home, a Docusaurus theme. Then start from [references/docs.md](references/docs.md); the setup gate below applies only to React apps.
 
 ## Hard Rules
 
@@ -40,7 +42,8 @@ Load this skill when you build or change UI in a React app that installs items f
 | Which component fits a need, and its alternative | [references/catalog.md](references/catalog.md) |
 | Voice, color, states, layout, spacing, icons, forms | [references/brand.md](references/brand.md) |
 | Which chart for which question, chart rules | [references/data-viz.md](references/data-viz.md) |
-| A full screen (shell, dashboard, chat, login, 404) | Install the block, then change its data |
+| How to organize, write and illustrate documentation | [references/docs.md](references/docs.md) |
+| A full screen (shell, dashboard, chat, login, docs home, 404) | Install the block, then change its data |
 
 ## Execution Steps
 
@@ -69,3 +72,4 @@ Before reporting done, confirm each item and say which ones you could not check:
 - [references/catalog.md](references/catalog.md) — every registry item by layer: install name, use, when not.
 - [references/brand.md](references/brand.md) — voice, color, states, layout, spacing, icons, forms.
 - [references/data-viz.md](references/data-viz.md) — chart choice, palettes, chart rules, number formats.
+- [references/docs.md](references/docs.md) — documentation: organization, writing, pictures and video, search, checks.

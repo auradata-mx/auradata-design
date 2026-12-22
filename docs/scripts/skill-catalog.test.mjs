@@ -40,6 +40,8 @@ test('SKILL.md has the frontmatter the skills CLI needs', async () => {
   const description = frontmatter.match(/^description: (.+)$/m)?.[1].replace(/^"(.*)"$/, '$1').trim();
   assert.ok(description, 'description is not empty');
   assert.ok(description.length <= 1024, 'description fits the skills CLI limit');
+  assert.match(description, /documentation/i, 'it also triggers when writing documentation');
+  assert.ok(skill.includes('](references/docs.md)'), 'SKILL.md links the documentation rules');
 });
 
 test('the catalog lists every registry item once, and nothing the registry does not ship', async () => {
