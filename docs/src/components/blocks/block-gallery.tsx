@@ -40,6 +40,14 @@ function Thumbnail({ name }: { name: BlockName }) {
           <Panel x={50} y={87} w={156} h={17} />
           <circle cx="195" cy="95.5" r="5" fill="var(--color-fd-primary)" />
         </>
+      ) : name === 'docs-home' ? (
+        <>
+          <Line x={32} y={22} width={92} />
+          <Panel x={32} y={32} w={76} h={10} />
+          <Panel x={32} y={49} w={192} h={36} />
+          <path d="m40 77 30-10 30 3 30-14 30 6 30-12 26 4" fill="none" stroke="var(--color-fd-primary)" strokeWidth="2" />
+          {[32, 98, 164].map((x) => <Panel key={x} x={x} y={91} w={60} h={16} />)}
+        </>
       ) : name === 'not-found' ? (
         <>
           <text x="128" y="54" textAnchor="middle" fontSize="20" fontWeight="600" fill="var(--color-fd-primary)">404</text>

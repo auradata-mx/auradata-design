@@ -77,14 +77,17 @@ Built by AuraData, not in shadcn: the data table and its filter system, advanced
 - `filter` — One filter: values of a field (`type="select"`), a number range (`type="range"`) or a period (`type="date"`); the period goes first. **Not for:** AND/OR across fields → `filter-builder`; a number in a form → `number-input`; a day in a form → `date-picker`.
 - `filter-builder` — Conditions over different fields joined with Y, O and nested groups. **Not for:** values of one field → `filter` with `type="select"`; showing active filters → `filter-chips`.
 - `filter-chips` — Which filters are active, each removable, with «Limpiar todo». **Not for:** adding options to a filter → `filter`.
+- `image-zoom` — A picture of a page that opens large, and at its real size when it does not fit; its `alt` is its caption. Every capture of a guide. **Not for:** icons, logos or decoration → `img`; several pictures in a row → `carousel`.
 - `message-feedback` — Rate an assistant answer and explain a critique. **Not for:** a general survey or required data; re-running a failed query → «Reintentar».
 - `number-input` — A number with − and + and keyboard arrows: a port, rows per page, a quantity. **Not for:** money → `input-group`; an approximate value → `slider`; codes or folios → `input`.
 - `page-header` — The page title, a line about it and its main actions; one per page. **Not for:** a marketing section → `gradient-heading` with `eyebrow`; a card title → the `Card` header.
 - `password-input` — A password with show/hide; with `PasswordStrength` (lib `password-strength`) when choosing one. **Not for:** a verification code → `input-otp`; a copyable API key → `input-group` with a copy button.
 - `stepper` — Where the person is in a multi-step wizard; few fields per step. **Not for:** sections in any order → `tabs`; a short form → one page.
+- `steps` — Numbered instructions to read, with what belongs to each step under it. **Not for:** the progress of a form in parts → `stepper`; things without order → a bulleted list.
 - `theme-toggle` — Switch the app theme: light, dark or system. **Not for:** changing how a report looks → `tabs` or `toggle-group`.
 - `time-picker` — A time from a list: 24 h, every 30 minutes. **Not for:** day and time → `DateTimePicker` (in `date-picker`); a duration → `number-input`.
 - `tour` — Introduce a new screen in three to five steps, always skippable, never reopening by itself. **Not for:** explaining one control → its `tooltip` or `field` description; what must be read to use the screen.
+- `video-card` — A silent tutorial under a minute: only its cover loads until someone plays it, captions in a separate file. **Not for:** a long video or one with a voice → a full player; the only explanation → write the steps too.
 
 ## Charts
 
@@ -116,6 +119,7 @@ Full screens with their internal parts. Install the block, then change its data.
 - `app-shell` — The app frame: `Sidebar`, top bar with `Breadcrumb` and actions; parts `WorkspaceSwitcher`, `UserMenu`, `NotificationCenter`, `ShortcutsDialog`. **Not for:** a marketing site → `navigation-menu`.
 - `chat` — Ask about your data; answers carry charts, KPIs, sources or the SQL run; parts `KpiCard`, `InsightCard`.
 - `dashboard` — KPIs, charts and detail in one place, period first; parts `KpiCard`, `ChartCard`.
+- `docs-home` — The home of a documentation site: one search, one first step, the product large, guides by task and tutorials. **Not for:** the home of a product or a marketing page.
 - `login` — Email and password sign-in with pending and error states. **Not for:** a verification step alone → `input-otp`.
 - `not-found` — The 404 page with a way home (`homeHref`). **Not for:** a temporary failure → `EmptyError` with «Reintentar».
 

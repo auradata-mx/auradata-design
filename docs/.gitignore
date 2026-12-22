@@ -6,3 +6,6 @@ next-env.d.ts
 *.tsbuildinfo
 # Copied from packages/tokens/assets by scripts/copy-brand-assets.mjs
 /public/brand/
+/public/demo/
+# Written by `next dev`
+/AGENTS.md

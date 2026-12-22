@@ -1,0 +1,28 @@
+---
+title: Portada de documentación
+description: "Un buscador, un primer paso, el producto en grande y las guías por tarea."
+full: true
+---
+
+import { BlockPreview } from '@docs/components/blocks/block-preview';
+
+La primera página de un sitio de documentación. Se entra por lo que la persona quiere hacer, no por las partes del producto: por eso cada entrada empieza con un verbo. Sus columnas siguen el ancho del bloque.
+
+<BlockPreview name="docs-home" />
+
+## Instalación
+
+<ComponentInstall item="docs-home" />
+
+## Componentes del registro
+
+`Item` da forma a cada entrada y [`VideoCard`](/docs/components/video-card/) a cada tutorial. En `search` va [`CommandSearch`](/docs/components/command/) o el botón que abre el buscador de tu sitio.
+
+## Cómo adaptarlo
+
+- En `preview` enseña el producto: una captura con datos de demostración o, mejor, el producto en vivo.
+- Deja un solo primer paso en `start`: el inicio rápido que cualquiera termina.
+- Pasa el `Link` de tu router en `linkComponent`, para que cambiar de página no recargue el sitio.
+- Lee las reglas en la guía de [Documentación](/docs/brand/documentacion/).
+
+<StorybookLink stories="DocsHome" />

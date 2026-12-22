@@ -5,13 +5,11 @@
 //   npm run audit -w docs -- --axe [--only /docs/brand]            also WCAG AA (contrast, names, roles) with axe
 //
 // One load per page: the screen is resized and the theme switched in place. Playwright comes from the registry.
-import { createServer } from 'node:http';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { cpus } from 'node:os';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { out, serveOut } from './serve-out.mjs';
 
 const require = createRequire(new URL('../../registry/package.json', import.meta.url));
 const { chromium } = require('playwright');
@@ -25,24 +23,7 @@ const { values: args } = parseArgs({
   },
 });
 
-const out = fileURLToPath(new URL('../out', import.meta.url));
-const TYPES = {
-  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'text/xml',
-  '.md': 'text/markdown', '.mp4': 'video/mp4', '.vtt': 'text/vtt',
-};
-const isFile = (file) => existsSync(file) && statSync(file).isFile();
-
-/** The same answers as nginx: the file, its folder's index, or 404.html. */
-const server = createServer((request, response) => {
-  const file = path.join(out, decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
-  const found = [file, path.join(file, 'index.html'), `${file}.html`].find(isFile);
-  const body = readFileSync(found ?? path.join(out, '404.html'));
-  response.writeHead(found ? 200 : 404, { 'content-type': `${TYPES[path.extname(found ?? '.html')] ?? 'application/octet-stream'}; charset=utf-8` });
-  response.end(body);
-});
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-const base = `http://127.0.0.1:${server.address().port}`;
+const { base, close } = await serveOut();
 
 const urls = readdirSync(out, { recursive: true })
   .filter((file) => file.endsWith('index.html') && !file.startsWith('_') && !file.startsWith('404'))
@@ -87,7 +68,7 @@ async function worker() {
 
 await Promise.all(Array.from({ length: Number(args.workers) }, worker));
 await browser.close();
-server.close();
+close();
 
 console.log(problems.toSorted().join('\n'));
 console.log(`${total} pages, ${problems.length} problems`);
