@@ -496,7 +496,7 @@ function DateFilter({
           disabled={{ after: today }}
           today={today}
           // Bigger days below 768px, where a finger picks them.
-          className="p-3 max-md:[--cell-size:--spacing(9)]"
+          className="p-3 max-md:[--cell-size:min(--spacing(10),calc((100vw-3.5rem)/7))]"
         />
       </PopoverContent>
     </Popover>

@@ -50,6 +50,15 @@ export const LongTitle: Story = {
   },
 }
 
+/** `titleAs`: the title of a part of a page that already has its `h1` looks the same, one level down. */
+export const InsideAPage: Story = {
+  args: { titleAs: 'h2' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('heading', { level: 2, name: 'Informes' })).toBeVisible()
+    await expect(canvas.queryByRole('heading', { level: 1 })).toBeNull()
+  },
+}
+
 /** `sticky`: sticks to the top of its scroll container and progressively blurs content passing behind it. */
 export const Sticky: Story = {
   parameters: { themeFrame: { padded: false } },

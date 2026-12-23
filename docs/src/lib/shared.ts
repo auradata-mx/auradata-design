@@ -3,6 +3,7 @@ import { storyUrlFor } from './storybook-id.mjs';
 export const appName = 'AuraData Design';
 export const siteDescription =
   'El sistema de diseño de AuraData: la marca, los tokens y los componentes de React para construir sus productos.';
+export const siteUrl = 'https://design.auradata.mx';
 export const docsRoute = '/docs';
 
 /** The public registry: every item installs with `npx shadcn add <registryUrl>/<item>.json`. */

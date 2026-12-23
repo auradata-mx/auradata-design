@@ -31,8 +31,6 @@ Un componente no está terminado hasta que cubre sus estados: cargando, vacío, 
 
 ## Foco visible
 
-El foco se ve solo al usar el teclado (`focus-visible`), nunca se quita. Es un **halo** en Azul Aura (`--aura-color-focus-ring`): un borde de 1 px, que pasa 3:1 (5.2:1 en claro, 7.4:1 en oscuro), dentro de un resplandor suave de 3 px. El tema de AuraData (`shadcn.css` o `auradata-theme`) se lo da a todos los componentes en lugar del anillo de shadcn, sin copiar ninguno, y lo suma a su sombra de elevación. Un campo ya tiene borde: al recibir el foco, ese borde se vuelve azul y solo el resplandor lo rodea. En un campo inválido el halo es rojo. En un grupo rodea al grupo; un link y un área con scroll llevan un contorno azul. En colores forzados (Windows) aparece un contorno del sistema.
-
 <div className="not-prose my-6 flex flex-wrap items-center gap-6">
   <button type="button" className="rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground" style={{ boxShadow: '0 0 0 1px var(--aura-color-focus-ring), 0 0 0 4px color-mix(in oklab, var(--aura-color-focus-ring) 25%, transparent)' }}>
     Con foco de teclado
@@ -40,9 +38,9 @@ El foco se ve solo al usar el teclado (`focus-visible`), nunca se quita. Es un *
   <Button variant="outline" disabled>Deshabilitado</Button>
 </div>
 
-## Inválido
+El foco se ve solo al usar el teclado (`focus-visible`), nunca se quita. Es un **halo** en Azul Aura (`--aura-color-focus-ring`): un borde de 1 px, que pasa 3:1 (5.2:1 en claro, 7.4:1 en oscuro), dentro de un resplandor suave de 3 px. El tema de AuraData (`shadcn.css` o `auradata-theme`) se lo da a todos los componentes en lugar del anillo de shadcn, sin copiar ninguno, y lo suma a su sombra de elevación. Un campo ya tiene borde: al recibir el foco, ese borde se vuelve azul y solo el resplandor lo rodea. En un campo inválido el halo es rojo. En un grupo rodea al grupo; un link y un área con scroll llevan un contorno azul. En colores forzados (Windows) aparece un contorno del sistema.
 
-Marca el campo con `aria-invalid`, el `Field` con `data-invalid` y explica en `FieldError` cómo corregirlo. Valida al salir del campo o al enviar, no mientras se escribe.
+## Inválido
 
 <div className="not-prose my-6 max-w-sm">
   <Field data-invalid>
@@ -51,6 +49,8 @@ Marca el campo con `aria-invalid`, el `Field` con `data-invalid` y explica en `F
     <FieldError>{'Escribe un correo completo, como ana@empresa.mx.'}</FieldError>
   </Field>
 </div>
+
+Marca el campo con `aria-invalid`, el `Field` con `data-invalid` y explica en `FieldError` cómo corregirlo. Valida al salir del campo o al enviar, no mientras se escribe.
 
 ## Cargando
 
@@ -105,6 +105,23 @@ Un estado vacío dice qué falta y ofrece el primer paso. Un error dice qué pas
     <AlertDescription>Los números de esta página pueden no estar al día.</AlertDescription>
   </Alert>
 </div>
+
+## El tamaño para el dedo
+
+Con el mouse, un control mide 32 px. En una pantalla táctil ocupa al menos **44 px**, lo que piden Apple y Microsoft. El tema lo hace solo, con `pointer: coarse`: no agregues tamaños por tu cuenta.
+
+| Control | En una pantalla táctil |
+| --- | --- |
+| Botones, campos, pestañas y filas de un menú | Crecen a 44 px |
+| Casillas, opciones, interruptores y un ícono suelto | Se ven igual y responden en 44 px a su alrededor |
+| Chips, la leyenda de una gráfica y los botones dentro de un campo | 36 px: sus vecinos no dejan más |
+| Los días de un calendario | 40 px en un teléfono: siete de 44 no caben |
+
+- **Separa los íconos vecinos** con `pointer-coarse:gap-4`: si quedan más cerca, uno responde por el otro.
+- **Un enlace dentro de un párrafo** mide lo que su línea, y está bien.
+- **Una acción que solo aparece al pasar el mouse** se muestra siempre en táctil, con `pointer-coarse:opacity-100`.
+
+Lo comprueba `tests/touch.spec.ts` en cada componente. Una app que necesite otra medida cambia `--touch-target` y `--touch-dense`; en `0px` se apaga.
 
 ## Las reglas de accesibilidad
 

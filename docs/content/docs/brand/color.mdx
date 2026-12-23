@@ -44,6 +44,8 @@ Los productos usan los colores por su función, nunca por su valor: `primary`, `
 
 ## Escalas de estado
 
+<StatusScaleExample />
+
 Cada estado tiene una escala de 50 a 900 para tintes, bordes y texto: toasts de color, celdas condicionales y badges suaves. El relleno sólido sigue siendo `success` con `success-foreground` encima, salvo el badge de éxito: en claro usa `success-700` con texto blanco (5.5:1), porque el texto casi negro sobre el verde se leía mal.
 
 | Uso | Clase |
@@ -54,8 +56,6 @@ Cada estado tiene una escala de 50 a 900 para tintes, bordes y texto: toasts de 
 | Texto e ícono | `text-success-700` sobre 50, 100 y cualquier superficie; `text-success-800` sobre 200 |
 
 En oscuro la escala se invierte: el 50 sigue siendo el tinte más tenue y el 700 el texto que se lee. Una sola clase sirve en los dos temas. Los pasos de texto pasan WCAG AA en claro y en oscuro; lo comprueban los tests de `@auradata/tokens`.
-
-<StatusScaleExample />
 
 ### Éxito
 

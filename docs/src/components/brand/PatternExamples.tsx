@@ -48,6 +48,7 @@ export function ReportExample() {
     <div className="not-prose my-6 grid gap-6 rounded-2xl border p-6">
       <PageHeader
         title="Ventas 2026"
+        titleAs="h3"
         description="Actualizado hace 5 minutos."
         actions={
           <>

@@ -425,6 +425,81 @@ function polishCss() {
   };
 }
 
+/**
+ * Fingers: on a touch screen (`pointer: coarse`) every control takes at least --touch-target. With a mouse nothing
+ * changes.
+ *
+ *   - What has a visible edge grows: buttons, fields, tabs, menu rows.
+ *   - What is small by design keeps its look and answers around it: checkboxes, radios, switches, a lone small icon.
+ *   - What has a neighbour on each side takes --touch-dense: chips, a chart legend, the buttons inside a field.
+ *
+ * Unlayered with `:where()`: they beat the sizes of the components and lose to any rule of the app, which can also turn
+ * them off (`:root { --touch-target: 0px; --touch-dense: 0px }`).
+ */
+function touchCss(tokens) {
+  const target = 'var(--touch-target)';
+  const dense = 'var(--touch-dense)';
+  const button = '[class*="group/button"]';
+  const small = ':is([class~="size-6"], [class~="size-7"])';
+  const tight = ':is([data-slot="input-group"], [data-slot="combobox-chips"], [data-slot="filter-chip"], [data-slot="calendar"], [data-slot="code-block-actions"]) *';
+  const loneIcon = `${button}${small}:not(${tight})`;
+  const small16 = '[data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"], [data-slot="slider-thumb"]';
+  const rows = ['dropdown-menu', 'context-menu'].flatMap((menu) =>
+    ['item', 'checkbox-item', 'radio-item', 'sub-trigger'].map((part) => `[data-slot="${menu}-${part}"]`),
+  );
+  const grows = [
+    `${button}:not(${small}, ${tight})`,
+    '[data-slot="input"]', '[data-slot="native-select"]', '[data-slot="select-trigger"]', '[data-slot="input-group"]',
+    '[data-slot="combobox-chips"]', '[data-slot="command-input-wrapper"] > *', '[data-slot="toggle"]', '[data-slot="toggle-group-item"]',
+    '[data-slot="accordion-trigger"]', '[data-slot="trace-collapsible-trigger"]',
+    ':is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]):not([data-collapsible="icon"] *)',
+    ...rows, '[data-slot="select-item"]', '[data-slot="combobox-item"]', '[data-slot="command-item"]',
+  ];
+  return {
+    ':root': { '--touch-target': tokens['touch-target'], '--touch-dense': tokens['touch-dense'] },
+    '@media (pointer: coarse)': {
+      [`:where(${grows.join(', ')})`]: { 'min-height': target },
+      ':where([data-slot="toggle"], [data-slot="toggle-group-item"])': { 'min-width': target },
+      // «Anterior» and «Siguiente» are only their arrow on a phone.
+      [`:where([data-slot="pagination-link"], ${button}:is([class~="size-8"], [class~="size-10"]):not(${tight}))`]: { 'min-width': target },
+      // The tab fills its list, whose edge takes 3px at each side.
+      ':where([data-slot="tabs-list"][data-orientation="horizontal"], [data-orientation="horizontal"] > [data-slot="tabs-list"])': {
+        'min-height': `calc(${target} + 6px)`,
+      },
+      ':where([data-orientation="horizontal"] > [data-slot="tabs-list"]) > :where([data-slot="tabs-trigger"])': {
+        height: 'auto',
+        'align-self': 'stretch',
+      },
+      ':where([data-orientation="vertical"] > [data-slot="tabs-list"]) > :where([data-slot="tabs-trigger"])': { 'min-height': target },
+      // Small by design: the finger gets the room around it.
+      [`:where(${loneIcon}:not([class~="absolute"], [class~="fixed"], [class~="sticky"]))`]: { position: 'relative' },
+      [`:where(${small16}, ${loneIcon})::after`]: {
+        content: '""',
+        position: 'absolute',
+        inset: `min(0px, calc((100% - ${target}) / 2))`,
+      },
+      // A link of a trail is a line of text: the finger gets the room above and below it.
+      ':where([data-slot="breadcrumb-link"])': { 'padding-block': '12px', 'margin-block': '-12px' },
+      // Their rows are as far apart as the finger needs, or one would answer for the other.
+      ':where([data-slot="radio-group"]) > :where(:not([data-slot="radio-group-item"]))': { 'min-height': target },
+      ':where([data-slot="radio-group"]:has(> :not([data-slot="radio-group-item"])))': { 'row-gap': '0' },
+      ':where([data-slot="table-row"]:has([data-slot="checkbox"])) > *': { height: target },
+      // Inside a field and in a chip: as tall as what holds them.
+      ':where([data-slot="input-group"]) :where([data-slot="input-group-addon"]:not([data-align^="block"]))': {
+        'align-self': 'stretch',
+        'padding-block': '0',
+      },
+      [`:where([data-slot="input-group"]) :where(${button})`]: { 'min-height': dense, 'min-width': dense },
+      ':where([data-slot="input-group"]) > :where(input)': { 'align-self': 'stretch', height: 'auto' },
+      ':where([data-slot="filter-chip"], [data-slot="combobox-chip"])': { 'min-height': dense },
+      [`:where([data-slot="filter-chip"], [data-slot="combobox-chip"]) :where(button)`]: { 'min-height': dense, 'min-width': dense },
+      ':where([data-slot="chart-legend"], [data-slot="code-block-actions"]) :where(button)': { 'min-height': dense, 'min-width': dense },
+      // iPhones zoom into a field whose text is under 16px.
+      ':where(input, select, textarea)': { 'font-size': 'max(16px, 1em)' },
+    },
+  };
+}
+
 /** Recursively merges nested at-rules so each @layer / @media / @supports appears once. */
 function mergeCss(target, source) {
   for (const [selector, body] of Object.entries(source)) {
@@ -448,6 +523,7 @@ function themeCss(tokens) {
     popupMotionCss(),
     viewTransitionCss(),
     polishCss(),
+    touchCss(tokens),
   ]) {
     mergeCss(merged, rules);
   }
@@ -523,36 +599,111 @@ function tailwindCss(light) {
   return HEADER + block('@theme', entries);
 }
 
+/**
+ * The variables Infima sets again on `html[data-theme='dark']`: that selector outweighs `[data-theme='dark']`, so ours
+ * go there too. The others stay on `[data-theme='dark']`, where a site overrides them as the Docusaurus docs teach.
+ */
+const INFIMA_DARK =
+  /^--ifm-(background-(surface-)?color|color-content(-secondary)?|color-emphasis-\d+|code-background|hover-overlay|table-stripe-background|toc-border-color|color-\w+-contrast-(back|fore)ground)$/;
+
+const INFIMA_STATUS = { success: 'success', info: 'info', warning: 'warning', danger: 'error' };
+
+/** A Docusaurus site: page, bar, menu, tables, notes and code, light and dark. Only variables, no rules. */
 function infimaCss(light, dark) {
-  const shades = [
-    ['dark', 'black 10%'],
-    ['darker', 'black 15%'],
-    ['darkest', 'black 30%'],
-    ['light', 'white 10%'],
-    ['lighter', 'white 15%'],
-    ['lightest', 'white 30%'],
-  ].map(([shade, mix]) => [`--ifm-color-primary-${shade}`, `color-mix(in srgb, var(--ifm-color-primary), ${mix})`]);
-  const themed = (tokens) => [
-    ['--ifm-color-primary', tokens['color-primary']],
-    ['--ifm-link-color', tokens['color-link']],
-    ['--ifm-color-success', tokens['color-success']],
-    ['--ifm-color-warning', tokens['color-warning']],
-    ['--ifm-color-danger', tokens['color-error']],
-    ['--ifm-background-color', tokens['color-bg-container']],
-    ['--ifm-font-color-base', tokens['color-text']],
-    ['--ifm-color-emphasis-300', tokens['color-border']],
-  ];
+  const shades = ['primary', ...Object.keys(INFIMA_STATUS)].flatMap((name) =>
+    [
+      ['dark', 'black 10%'],
+      ['darker', 'black 15%'],
+      ['darkest', 'black 30%'],
+      ['light', 'white 10%'],
+      ['lighter', 'white 15%'],
+      ['lightest', 'white 30%'],
+    ].map(([shade, mix]) => [`--ifm-color-${name}-${shade}`, `color-mix(in srgb, var(--ifm-color-${name}), ${mix})`]),
+  );
+  const themed = (tokens) => {
+    const color = (name) => tokens[`color-${name}`];
+    const [text, secondary, border] = [color('text'), color('text-secondary'), color('border')];
+    const note = (name, background) => [
+      [`--ifm-color-${name}-contrast-background`, background],
+      [`--ifm-color-${name}-contrast-foreground`, text],
+    ];
+    return [
+      ['--ifm-color-primary', color('primary')],
+      ['--ifm-link-color', color('link')],
+      ...Object.entries(INFIMA_STATUS).map(([name, aura]) => [`--ifm-color-${name}`, color(aura)]),
+      // Surfaces and text
+      ['--ifm-background-color', color('bg-container')],
+      ['--ifm-background-surface-color', color('bg-elevated')],
+      ['--ifm-hover-overlay', color('fill-secondary')],
+      ['--ifm-color-content', text],
+      ['--ifm-color-content-secondary', secondary],
+      ['--ifm-font-color-base', text],
+      ['--ifm-font-color-secondary', secondary],
+      ['--ifm-heading-color', text],
+      // The neutrals Infima takes everything else from: borders up to 400, text from 600
+      ...[
+        [0, 'bg-container'], [100, 'bg-layout'], [200, 'border-secondary'], [300, 'border'], [400, 'border-field'], [500, 'border-control'],
+        [600, 'text-tertiary'], [700, 'text-secondary'], [800, 'text-secondary'], [900, 'text'], [1000, 'text'],
+      ].map(([step, name]) => [`--ifm-color-emphasis-${step}`, color(name)]),
+      // The bar and its menus: a hairline instead of a shadow
+      ['--ifm-navbar-background-color', color('bg-container')],
+      ['--ifm-navbar-shadow', `0 1px 0 0 ${border}`],
+      ['--ifm-navbar-link-color', text],
+      ['--ifm-navbar-link-hover-color', color('link')],
+      ['--ifm-navbar-search-input-background-color', color('fill-secondary')],
+      ['--ifm-navbar-search-input-color', text],
+      ['--ifm-navbar-search-input-placeholder-color', secondary],
+      ['--ifm-dropdown-background-color', color('bg-elevated')],
+      ['--ifm-dropdown-hover-background-color', color('fill-accent')],
+      ['--ifm-dropdown-link-color', text],
+      // The sidebar: the page you are on wears a wash of the brand
+      ['--ifm-menu-color', secondary],
+      ['--ifm-menu-color-active', color('info-700')],
+      ['--ifm-menu-color-background-active', color('info-50')],
+      ['--ifm-menu-color-background-hover', color('fill-secondary')],
+      ['--ifm-toc-border-color', border],
+      ['--ifm-toc-link-color', secondary],
+      // Tables: lines between rows and nothing else
+      ['--ifm-table-border-color', border],
+      ['--ifm-table-head-color', secondary],
+      ['--ifm-hr-background-color', border],
+      ['--ifm-blockquote-border-color', border],
+      ['--ifm-blockquote-color', secondary],
+      ['--ifm-code-background', color('fill-secondary')],
+      ['--docusaurus-highlighted-code-line-bg', color('info-100')],
+      // Notes: a wash of their color
+      ...note('primary', color('info-50')),
+      ...note('secondary', color('fill-secondary')),
+      ...Object.entries(INFIMA_STATUS).flatMap(([name, aura]) => note(name, color(`${aura}-50`))),
+      ['--ifm-footer-background-color', color('bg-layout')],
+      ['--ifm-footer-link-color', secondary],
+      ['--ifm-footer-title-color', text],
+    ];
+  };
+  const darkEntries = [...themed(dark), ['--ifm-table-stripe-background', 'transparent']];
   return (
     HEADER +
+    '/* A Docusaurus site: import it first in the customCss file, so your own rules win. */\n' +
     block(':root', [
       ...themed(light),
       ...shades,
+      ['--ifm-table-stripe-background', 'transparent'],
+      ['--ifm-table-head-font-weight', '500'],
+      ['--ifm-alert-shadow', 'none'],
+      ['--ifm-alert-border-width', '0px'],
+      ['--ifm-alert-border-left-width', '0px'],
+      ['--ifm-alert-border-radius', light['radius-lg']],
       ['--ifm-font-family-base', light['font-sans']],
       ['--ifm-font-family-monospace', light['font-mono']],
+      ['--ifm-heading-font-weight', light['font-weight-strong']],
       ['--ifm-global-radius', light['radius-md']],
+      ['--ifm-code-border-radius', light['radius-sm']],
+      ['--ifm-pre-border-radius', light['radius-lg']],
     ]) +
     '\n' +
-    block("[data-theme='dark']", themed(dark))
+    block("[data-theme='dark']", darkEntries.filter(([name]) => !INFIMA_DARK.test(name))) +
+    "\n/* Infima sets these on html[data-theme='dark']: the same weight, or its own dark theme would win. */\n" +
+    block("html[data-theme='dark']", darkEntries.filter(([name]) => INFIMA_DARK.test(name)))
   );
 }
 

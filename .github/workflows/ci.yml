@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npm test -w docs
       - run: npm run lint -w registry
       - run: npm run test:unit -w registry
       - run: npm run build-storybook -w registry
@@ -71,3 +72,20 @@ jobs:
             registry/playwright-report
             registry/test-results
           retention-days: 7
+
+  site:
+    name: Every page of the docs site (errors, overflow, WCAG AA)
+    runs-on: ubuntu-latest
+    # Playwright and its browser come with the image, the one the visual job uses.
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w docs
+      - run: npm run audit -w docs -- --axe
+        env:
+          HOME: /root

@@ -1,0 +1,44 @@
+---
+title: Video card
+description: "Un tutorial de menos de un minuto: su portada, lo que enseña y subtítulos."
+---
+
+Un componente de AuraData: hasta que alguien lo reproduce, solo carga la portada. Con el mouse encima se anima, salvo en pantallas táctiles o con movimiento reducido; al reproducirlo aparecen los controles del navegador, y al terminar vuelve la portada. Nunca suena: los subtítulos llevan la explicación.
+
+<ComponentPreview name="video-card/demo" />
+
+## Instalación
+
+<ComponentInstall item="video-card" />
+
+## Uso
+
+```tsx
+import { VideoCard } from '@/components/ui/video-card';
+
+<VideoCard
+  src="/videos/periodo.mp4"
+  poster="/videos/periodo.jpg"
+  captions="/videos/periodo.es.vtt"
+  title="Cambia el periodo de un informe"
+  duration="0:08"
+/>;
+```
+
+Los subtítulos son un archivo [WebVTT](https://developer.mozilla.org/es/docs/Web/API/WebVTT_API) aparte: se corrigen y se traducen sin volver a grabar.
+
+## Props
+
+<ComponentProps file="video-card" type="Omit<VideoCardProps, keyof React.ComponentProps<'figure'>> & Pick<VideoCardProps, 'title'>" />
+
+## Cuándo usarlo
+
+- **Una sola tarea, en menos de un minuto**, con los mismos datos de demostración que las capturas.
+- **En la portada o al inicio de una guía**, además de los pasos escritos, nunca en su lugar.
+
+## Cuándo no
+
+- **Un video largo o con voz**: un reproductor completo.
+- **Una animación decorativa**: los [efectos](/docs/components/#efectos).
+
+<StorybookLink stories="VideoCard" />

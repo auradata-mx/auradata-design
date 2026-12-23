@@ -4,14 +4,17 @@ import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import type { ComponentPropsWithoutRef } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { storybookUrl } from '@docs/lib/shared';
+import { ChartGuides } from '@docs/components/chart-guides';
+import { ComponentCatalog } from '@docs/components/component-catalog';
+import { Guide, Guides, SectionGuides } from '@docs/components/guides';
 import { ComponentInstall, ComponentPreview, ComponentProps, StorybookLink } from '@docs/components/component-docs';
 
 /**
- * Markdown links: a link to Storybook (served beside the site under /storybook/, not a Next.js route) is a plain
- * `<a>`, so the browser loads it; every other link keeps the Fumadocs link.
+ * Markdown links: Storybook (served beside the site under /storybook/) and files (/llms.txt) are not Next.js routes,
+ * so they are a plain `<a>` the browser loads, never prefetched; every other link keeps the Fumadocs link.
  */
-function MdxLink(props: ComponentPropsWithoutRef<'a'>) {
-  if (props.href?.startsWith(storybookUrl)) return <a {...props} />;
+export function MdxLink(props: ComponentPropsWithoutRef<'a'>) {
+  if (props.href?.startsWith(storybookUrl) || /^\/[^?#]*\.(txt|md|xml|json)$/.test(props.href ?? '')) return <a {...props} />;
   const DefaultLink = defaultMdxComponents.a;
   return <DefaultLink {...props} />;
 }
@@ -32,6 +35,12 @@ export function getMDXComponents(components?: MDXComponents) {
     ComponentPreview,
     ComponentProps,
     StorybookLink,
+    // Registered, not imported by the page: the search index and the Markdown for agents write their name, and an imported one is minified.
+    ChartGuides,
+    ComponentCatalog,
+    Guide,
+    Guides,
+    SectionGuides,
     ...components,
   } satisfies MDXComponents;
 }

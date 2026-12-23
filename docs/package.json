@@ -11,6 +11,7 @@
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test scripts/",
+    "audit": "node scripts/audit.mjs",
     "pages:missing": "node scripts/missing-component-pages.mjs"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "postcss": "^8.5.32",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "~7.0.2"
   }

@@ -1273,6 +1273,26 @@
       ]
     },
     {
+      "name": "image-zoom",
+      "type": "registry:ui",
+      "title": "Image zoom",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "auradata-mx/auradata-design/button",
+        "auradata-mx/auradata-design/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/src/components/ui/image-zoom.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input group",
@@ -1806,6 +1826,20 @@
       ]
     },
     {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/src/components/ui/steps.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
@@ -1977,6 +2011,21 @@
       ]
     },
     {
+      "name": "video-card",
+      "type": "registry:ui",
+      "title": "Video card",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/src/components/ui/video-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App shell",
@@ -2111,6 +2160,25 @@
         },
         {
           "path": "registry/src/components/blocks/kpi-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "docs-home",
+      "type": "registry:block",
+      "title": "Docs home",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "auradata-mx/auradata-design/item",
+        "auradata-mx/auradata-design/video-card"
+      ],
+      "files": [
+        {
+          "path": "registry/src/components/blocks/docs-home.tsx",
           "type": "registry:block"
         }
       ]

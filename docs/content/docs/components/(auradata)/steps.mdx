@@ -1,0 +1,56 @@
+---
+title: Steps
+description: "Instrucciones numeradas para leer: el número a la vista y, debajo, lo que le toca a cada paso."
+---
+
+Un componente de AuraData: una lista ordenada donde el número destaca y el texto, la imagen o el código de un paso se quedan debajo de él. Para un lector de pantalla es una lista normal («1 de 3»).
+
+<ComponentPreview name="steps/demo" align="start" />
+
+## Instalación
+
+<ComponentInstall item="steps" />
+
+## Uso
+
+```tsx
+import { Step, Steps } from '@/components/ui/steps';
+
+<Steps>
+  <Step title="Abre el filtro de periodo">
+    <p>Está arriba de los indicadores.</p>
+  </Step>
+  <Step title="Elige «Este año»" />
+</Steps>;
+```
+
+## Ejemplos
+
+### Seguir la cuenta
+
+Con `start`, una lista continúa a otra. Un paso puede ser solo su título.
+
+<ComponentPreview name="steps/continued" align="start" />
+
+## Props
+
+### Steps
+
+<ComponentProps file="steps" type="Pick<StepsProps, 'start'>" />
+
+### Step
+
+<ComponentProps file="steps" type="Pick<StepProps, 'title' | 'titleAs'>" />
+
+## Cuándo usarlo
+
+- **Una tarea que se hace en orden**: cada título dice qué hacer, con un verbo.
+- **De dos a siete pasos.** Si son más, divide la guía por lo que se consigue.
+- **Como encabezados** con `titleAs="h3"`, para que un lector de pantalla salte de paso en paso. Con un `id` en el `Step`, se puede enlazar.
+
+## Cuándo no
+
+- **El avance de un formulario en partes**: `Stepper`.
+- **Cosas sin orden**: una lista con viñetas.
+
+<StorybookLink stories="Steps" />

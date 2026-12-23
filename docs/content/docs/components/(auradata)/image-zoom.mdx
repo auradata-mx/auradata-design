@@ -1,0 +1,48 @@
+---
+title: Image zoom
+description: "Una imagen de la página que se abre en grande, y a su tamaño real si no cabe."
+---
+
+Un componente de AuraData: la imagen es un botón que la abre en un diálogo. Se cierra con `Esc` o con un clic afuera, el foco se queda adentro mientras está abierta y vuelve a la imagen al cerrar. Su `alt` es también su pie.
+
+<ComponentPreview name="image-zoom/demo" />
+
+## Instalación
+
+<ComponentInstall item="image-zoom" />
+
+## Uso
+
+```tsx
+import { ImageZoom } from '@/components/ui/image-zoom';
+
+<ImageZoom src="/capturas/ventas.png" width={1440} height={900} alt="Las ventas del mes por canal" />;
+```
+
+Dale siempre `width` y `height`: la página aparta su lugar y nada salta al cargar.
+
+## Ejemplos
+
+### Junto al texto que la explica
+
+Una captura estrecha (un panel, un menú) va al lado de su texto. Decide el ancho de la columna (`@container`), no el de la ventana.
+
+<ComponentPreview name="image-zoom/beside" align="start" />
+
+## Props
+
+<ComponentProps file="image-zoom" type="Pick<ImageZoomProps, 'src' | 'alt' | 'zoomSrc'>" />
+
+Las demás props y `className` van a la imagen.
+
+## Cuándo usarlo
+
+- **Toda captura de una guía**: en un teléfono es la única forma de leerla.
+- **Con `zoomSrc`** cuando la versión grande pesa mucho más: solo se descarga al abrirla.
+
+## Cuándo no
+
+- **Un ícono, un logo o una foto decorativa**: un `img` normal.
+- **Varias imágenes que se recorren**: `Carousel`.
+
+<StorybookLink stories="ImageZoom" />

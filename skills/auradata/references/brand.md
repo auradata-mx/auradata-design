@@ -23,7 +23,7 @@ Messages:
 - **Empty states:** what is missing and the first step. «Aún no hay informes. Crea el primero desde un dataset.»
 - **No blame, no exclamations:** «El correo no es válido», not «¡Escribiste mal tu correo!».
 - **Field errors say how to fix:** «Escribe un correo completo, como ana@empresa.mx.», not «Correo inválido»; «El nombre ya existe. Prueba con otro.», not «¡Error! Nombre duplicado».
-- **Product terms** (AuraData BI): espacio de trabajo, informe (not dashboard), página, gráfica, dataset, conexión.
+- **Product terms**: name things as the interface of the product does, and check them in the app. AuraData BI says tablero (not dashboard or informe), página, gráfico (not gráfica), conjunto de datos (not dataset), área de trabajo (not espacio de trabajo), conexión.
 - **Labels** name the datum, sentence case, no colon: «Nombre del informe». A placeholder is an example, never the label.
 
 ## Color
@@ -71,6 +71,7 @@ Which notice:
 | Blocks the content | `EmptyError`, in place of the failed content |
 
 - Keyboard: everything done with the mouse works with `Tab`, `Enter`, `Espacio`, arrows and `Esc`. Do not replace Base UI components with a `div` with `onClick`.
+- Touch: on `pointer: coarse` the theme gives every control 44 px (36 for chips, chart legends and buttons inside a field, 40 for calendar days). Do not add sizes by hand; put `pointer-coarse:gap-4` between neighbouring icon buttons, and `pointer-coarse:opacity-100` on actions that only show on hover. `--touch-target` and `--touch-dense` change it.
 - Live regions: `role="alert"` for errors, `role="status"` or `aria-live="polite"` for results and counts.
 - Names: every control has a visible name or `aria-label`; decorative icons have `aria-hidden`.
 
@@ -92,6 +93,7 @@ Which notice:
 
 ## Spacing, radius, elevation, motion
 
+- Pick the range by what it separates, then the step: 0–8 px inside a piece (icon and text, a button group), 12–24 px between pieces (fields, cards, page blocks), 32 px and more between sections. What belongs together sits closer than what does not.
 - 4 px grid, Tailwind steps: icon and text inside a control `space-1`–`space-2`; form fields and cards in a row `space-4`; page blocks `space-6`; marketing sections `space-16`, `py-24` from `md`.
 - Never write a radius: `rounded-lg` (buttons, fields, menus), `rounded-xl` (cards, dialogs); `--radius` decides. Nested elements use concentric radii.
 - Elevation by level with `shadow-(--elevation-*)`: flat (table rows, list items, charts in a card, `ghost` buttons), raised (`--elevation-raised` cards, `--elevation-control` buttons), overlay (`--elevation-overlay` menus, popovers), modal (`--elevation-modal`), sunken fields (`--elevation-sunken`). If everything floats, nothing floats. Do not copy shadcn's `Card`: the theme raises it.

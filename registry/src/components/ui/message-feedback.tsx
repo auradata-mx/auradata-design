@@ -64,7 +64,7 @@ function MessageFeedback({
 
   return (
     <div data-slot="message-feedback" className={cn("grid justify-items-start gap-3", className)} {...props}>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 pointer-coarse:gap-4">
         <Button
           variant="ghost"
           size="icon-sm"

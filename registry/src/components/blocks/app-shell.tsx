@@ -133,15 +133,16 @@ export function AppShell({
           <SidebarTrigger className="-ml-1.5" />
           {breadcrumbs.length > 0 && (
             <>
-              <Separator orientation="vertical" className="mr-2 data-vertical:h-4 data-vertical:self-center" />
-              <Breadcrumb>
-                <BreadcrumbList>
+              <Separator orientation="vertical" className="mr-2 max-sm:hidden data-vertical:h-4 data-vertical:self-center" />
+              {/* One line in the bar: on a phone a long name ends in «…». */}
+              <Breadcrumb className="min-w-0">
+                <BreadcrumbList className="flex-nowrap">
                   {breadcrumbs.map((crumb, index) => (
                     <Fragment key={crumb}>
                       {index > 0 && <BreadcrumbSeparator />}
-                      <BreadcrumbItem>
+                      <BreadcrumbItem className="min-w-0">
                         {index === breadcrumbs.length - 1 ? (
-                          <BreadcrumbPage>{crumb}</BreadcrumbPage>
+                          <BreadcrumbPage className="truncate">{crumb}</BreadcrumbPage>
                         ) : (
                           <span className="text-muted-foreground">{crumb}</span>
                         )}
@@ -153,7 +154,7 @@ export function AppShell({
             </>
           )}
           {(actions || theme || notifications) && (
-            <div className={cn("ml-auto flex items-center gap-2", (theme || notifications) && "-mr-2")}>
+            <div className={cn("ml-auto flex items-center gap-2", (theme || notifications) && "-mr-2 pointer-coarse:-mr-3.5")}>
               {actions}
               {notifications && <NotificationCenter {...notifications} />}
               {theme && <ThemeToggle {...theme} />}
