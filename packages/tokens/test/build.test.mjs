@@ -96,6 +96,16 @@ test('tailwind.css gives Tailwind 4 the brand in @theme', () => {
   expect(css).toContain('--ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);');
 });
 
+test('on a touch screen the controls take a finger, and an app can turn it off', () => {
+  const css = read('shadcn.css');
+  expect(read('tokens.css')).toContain('--aura-touch-target: 44px;');
+  expect(css).toMatch(/:root \{\s*--touch-target: 44px;\s*--touch-dense: 36px;/);
+  const touch = css.split('@media (pointer: coarse) {')[1];
+  expect(touch).toMatch(/\[data-slot="input"\][^{]*\{\s*min-height: var\(--touch-target\);/);
+  // Nothing outside the query: with a mouse the sizes are the same.
+  expect(css.split('@media (pointer: coarse) {')[0]).not.toContain('min-height: var(--touch');
+});
+
 test('infima.css themes Docusaurus in light and dark', () => {
   const css = read('infima.css');
   expect(css).toMatch(/:root \{[^}]*--ifm-color-primary: #2563EB;/s);

@@ -14,7 +14,7 @@ The AuraData brand for every product, in one repository.
 | Product | File |
 | --- | --- |
 | Any CSS | `@auradata/tokens/tokens.css` (`--aura-*`, light on `:root`, dark on `.dark`): colors, `space-*`, `font-size-*`, `font-weight-*`, `line-height-*`, `z-index-*`, `focus-*`, the elevation scale `shadow-{raised,control,pressed,sunken,overlay,modal}` and `surface-{raised,filled,grain}` |
-| shadcn apps | `shadcn.css`, or the `auradata-theme` item of the registry; adds `success`, `warning`, `info` and their `-foreground`, a 50-900 scale of each status (`success-50` … `destructive-900`: tint 50, border 200, text 700), the data palettes `sequential-1..9` (one hue, magnitude) and `diverging-1..9` (red, neutral 5, blue) beside the categorical `chart-1..8`, the focus halo on every component (a 1px Azul Aura edge inside a soft 3px glow; a focused field turns its own border blue; red when invalid), `field-border`, the soft edge of fields, and `control-border`, the 3:1 edge of unchecked checkboxes and radios, and depth: `--elevation-*` and `--surface-*` (used as `shadow-(--elevation-raised)`), the stock `Card` raised from the theme, an outline on elevated surfaces in forced colors |
+| shadcn apps | `shadcn.css`, or the `auradata-theme` item of the registry; adds `success`, `warning`, `info` and their `-foreground`, a 50-900 scale of each status (`success-50` … `destructive-900`: tint 50, border 200, text 700), the data palettes `sequential-1..9` (one hue, magnitude) and `diverging-1..9` (red, neutral 5, blue) beside the categorical `chart-1..8`, touch sizes (on `pointer: coarse` every control takes `--touch-target`, 44px, or `--touch-dense`, 36px), the focus halo on every component (a 1px Azul Aura edge inside a soft 3px glow; a focused field turns its own border blue; red when invalid), `field-border`, the soft edge of fields, and `control-border`, the 3:1 edge of unchecked checkboxes and radios, and depth: `--elevation-*` and `--surface-*` (used as `shadow-(--elevation-raised)`), the stock `Card` raised from the theme, an outline on elevated surfaces in forced colors |
 | Tailwind 4 sites | `tailwind.css` (`@theme` with `--color-aura-*`, fonts, radii, ease) |
 | Docusaurus | `infima.css` (light and dark: text, surfaces, bar, menu, tables, notes, code); steps in the docs, `/docs/guides/docusaurus` |
 | AuraData BI (antd) | `antd.json` (`light` and `dark`, the shape of `THEME_DEFAULT` and `THEME_DARK`) |
@@ -114,7 +114,7 @@ npm test                                # tokens: values, contrast, assets
 npm test -w docs                        # the exported site (build it first), the skill's catalog and terms
 npm run test:unit -w registry           # the registry generator and the helpers of src/lib
 npm run test:stories -w registry        # every story renders and passes axe (light)
-npm run build-storybook -w registry && npm run test:visual:docker -w registry   # screenshots and axe (dark), as CI
+npm run build-storybook -w registry && npm run test:visual:docker -w registry   # screenshots, axe (dark) and touch sizes, as CI
 ```
 
 Screenshot baselines live in `registry/tests/__screenshots__` and are Linux only: update them with

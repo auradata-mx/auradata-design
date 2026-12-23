@@ -14,6 +14,16 @@ Una grilla de 4 px, los mismos pasos de Tailwind y de antd: `--aura-space-4` es
 
 <SpaceScale />
 
+¿Cuál toca? Primero elige el rango por lo que separa, y después el paso:
+
+| Rango | Pasos | Para separar |
+| --- | --- | --- |
+| Chico | 0 a 8 px (`space-0` a `space-2`) | Lo de adentro de una pieza: un ícono y su texto, los botones de un grupo |
+| Medio | 12 a 24 px (`space-3` a `space-6`) | Una pieza de otra: campos, tarjetas, bloques de una página |
+| Grande | 32 px o más (desde `space-8`) | Una sección de otra |
+
+Lo que va junto queda más cerca que lo que va aparte. Si dudas entre dos pasos del mismo rango, usa el menor.
+
 | Uso | Paso |
 | --- | --- |
 | Ícono y su texto, dentro de un control | `space-1` a `space-2` |

@@ -106,6 +106,23 @@ Un estado vacío dice qué falta y ofrece el primer paso. Un error dice qué pas
   </Alert>
 </div>
 
+## El tamaño para el dedo
+
+Con el mouse, un control mide 32 px. En una pantalla táctil ocupa al menos **44 px**, lo que piden Apple y Microsoft. El tema lo hace solo, con `pointer: coarse`: no agregues tamaños por tu cuenta.
+
+| Control | En una pantalla táctil |
+| --- | --- |
+| Botones, campos, pestañas y filas de un menú | Crecen a 44 px |
+| Casillas, opciones, interruptores y un ícono suelto | Se ven igual y responden en 44 px a su alrededor |
+| Chips, la leyenda de una gráfica y los botones dentro de un campo | 36 px: sus vecinos no dejan más |
+| Los días de un calendario | 40 px en un teléfono: siete de 44 no caben |
+
+- **Separa los íconos vecinos** con `pointer-coarse:gap-4`: si quedan más cerca, uno responde por el otro.
+- **Un enlace dentro de un párrafo** mide lo que su línea, y está bien.
+- **Una acción que solo aparece al pasar el mouse** se muestra siempre en táctil, con `pointer-coarse:opacity-100`.
+
+Lo comprueba `tests/touch.spec.ts` en cada componente. Una app que necesite otra medida cambia `--touch-target` y `--touch-dense`; en `0px` se apaga.
+
 ## Las reglas de accesibilidad
 
 - **Contraste WCAG AA:** 4.5:1 en texto, en claro y en oscuro: `contrast.test.mjs` de `@auradata/tokens` lo comprueba en cada par de tokens y axe en cada story. Íconos y bordes que muestran un estado (checkbox, radio, switch, pasos), 3:1. Los campos llevan un borde suave (`--field-border`): los identifican su label y su sombra hundida, y el foco los pinta de azul.

@@ -425,6 +425,81 @@ function polishCss() {
   };
 }
 
+/**
+ * Fingers: on a touch screen (`pointer: coarse`) every control takes at least --touch-target. With a mouse nothing
+ * changes.
+ *
+ *   - What has a visible edge grows: buttons, fields, tabs, menu rows.
+ *   - What is small by design keeps its look and answers around it: checkboxes, radios, switches, a lone small icon.
+ *   - What has a neighbour on each side takes --touch-dense: chips, a chart legend, the buttons inside a field.
+ *
+ * Unlayered with `:where()`: they beat the sizes of the components and lose to any rule of the app, which can also turn
+ * them off (`:root { --touch-target: 0px; --touch-dense: 0px }`).
+ */
+function touchCss(tokens) {
+  const target = 'var(--touch-target)';
+  const dense = 'var(--touch-dense)';
+  const button = '[class*="group/button"]';
+  const small = ':is([class~="size-6"], [class~="size-7"])';
+  const tight = ':is([data-slot="input-group"], [data-slot="combobox-chips"], [data-slot="filter-chip"], [data-slot="calendar"], [data-slot="code-block-actions"]) *';
+  const loneIcon = `${button}${small}:not(${tight})`;
+  const small16 = '[data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"], [data-slot="slider-thumb"]';
+  const rows = ['dropdown-menu', 'context-menu'].flatMap((menu) =>
+    ['item', 'checkbox-item', 'radio-item', 'sub-trigger'].map((part) => `[data-slot="${menu}-${part}"]`),
+  );
+  const grows = [
+    `${button}:not(${small}, ${tight})`,
+    '[data-slot="input"]', '[data-slot="native-select"]', '[data-slot="select-trigger"]', '[data-slot="input-group"]',
+    '[data-slot="combobox-chips"]', '[data-slot="command-input-wrapper"] > *', '[data-slot="toggle"]', '[data-slot="toggle-group-item"]',
+    '[data-slot="accordion-trigger"]', '[data-slot="trace-collapsible-trigger"]',
+    ':is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]):not([data-collapsible="icon"] *)',
+    ...rows, '[data-slot="select-item"]', '[data-slot="combobox-item"]', '[data-slot="command-item"]',
+  ];
+  return {
+    ':root': { '--touch-target': tokens['touch-target'], '--touch-dense': tokens['touch-dense'] },
+    '@media (pointer: coarse)': {
+      [`:where(${grows.join(', ')})`]: { 'min-height': target },
+      ':where([data-slot="toggle"], [data-slot="toggle-group-item"])': { 'min-width': target },
+      // «Anterior» and «Siguiente» are only their arrow on a phone.
+      [`:where([data-slot="pagination-link"], ${button}:is([class~="size-8"], [class~="size-10"]):not(${tight}))`]: { 'min-width': target },
+      // The tab fills its list, whose edge takes 3px at each side.
+      ':where([data-slot="tabs-list"][data-orientation="horizontal"], [data-orientation="horizontal"] > [data-slot="tabs-list"])': {
+        'min-height': `calc(${target} + 6px)`,
+      },
+      ':where([data-orientation="horizontal"] > [data-slot="tabs-list"]) > :where([data-slot="tabs-trigger"])': {
+        height: 'auto',
+        'align-self': 'stretch',
+      },
+      ':where([data-orientation="vertical"] > [data-slot="tabs-list"]) > :where([data-slot="tabs-trigger"])': { 'min-height': target },
+      // Small by design: the finger gets the room around it.
+      [`:where(${loneIcon}:not([class~="absolute"], [class~="fixed"], [class~="sticky"]))`]: { position: 'relative' },
+      [`:where(${small16}, ${loneIcon})::after`]: {
+        content: '""',
+        position: 'absolute',
+        inset: `min(0px, calc((100% - ${target}) / 2))`,
+      },
+      // A link of a trail is a line of text: the finger gets the room above and below it.
+      ':where([data-slot="breadcrumb-link"])': { 'padding-block': '12px', 'margin-block': '-12px' },
+      // Their rows are as far apart as the finger needs, or one would answer for the other.
+      ':where([data-slot="radio-group"]) > :where(:not([data-slot="radio-group-item"]))': { 'min-height': target },
+      ':where([data-slot="radio-group"]:has(> :not([data-slot="radio-group-item"])))': { 'row-gap': '0' },
+      ':where([data-slot="table-row"]:has([data-slot="checkbox"])) > *': { height: target },
+      // Inside a field and in a chip: as tall as what holds them.
+      ':where([data-slot="input-group"]) :where([data-slot="input-group-addon"]:not([data-align^="block"]))': {
+        'align-self': 'stretch',
+        'padding-block': '0',
+      },
+      [`:where([data-slot="input-group"]) :where(${button})`]: { 'min-height': dense, 'min-width': dense },
+      ':where([data-slot="input-group"]) > :where(input)': { 'align-self': 'stretch', height: 'auto' },
+      ':where([data-slot="filter-chip"], [data-slot="combobox-chip"])': { 'min-height': dense },
+      [`:where([data-slot="filter-chip"], [data-slot="combobox-chip"]) :where(button)`]: { 'min-height': dense, 'min-width': dense },
+      ':where([data-slot="chart-legend"], [data-slot="code-block-actions"]) :where(button)': { 'min-height': dense, 'min-width': dense },
+      // iPhones zoom into a field whose text is under 16px.
+      ':where(input, select, textarea)': { 'font-size': 'max(16px, 1em)' },
+    },
+  };
+}
+
 /** Recursively merges nested at-rules so each @layer / @media / @supports appears once. */
 function mergeCss(target, source) {
   for (const [selector, body] of Object.entries(source)) {
@@ -448,6 +523,7 @@ function themeCss(tokens) {
     popupMotionCss(),
     viewTransitionCss(),
     polishCss(),
+    touchCss(tokens),
   ]) {
     mergeCss(merged, rules);
   }

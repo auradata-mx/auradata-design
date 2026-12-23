@@ -548,7 +548,7 @@ function Chat({
               }
             }}
             className={cn(
-              "max-h-40 min-h-12 resize-none border-0 bg-transparent py-3 pr-14 pl-4 shadow-none focus-visible:ring-0 dark:bg-transparent",
+              "max-h-40 min-h-12 pointer-coarse:min-h-13 pointer-coarse:py-3.5 resize-none border-0 bg-transparent py-3 pr-14 pl-4 shadow-none focus-visible:ring-0 dark:bg-transparent",
               attach && "pl-12"
             )}
           />
@@ -576,7 +576,7 @@ function Chat({
                 size="icon"
                 aria-label="Adjuntar archivo"
                 disabled={busy || files.length >= maxFiles}
-                className="absolute bottom-2 left-2 rounded-lg text-muted-foreground"
+                className="absolute bottom-2 left-2 pointer-coarse:bottom-1 pointer-coarse:left-1 rounded-lg text-muted-foreground"
                 onClick={() => fileInput.current?.click()}
               >
                 <PaperclipIcon aria-hidden />
@@ -588,7 +588,7 @@ function Chat({
               type="button"
               size="icon"
               aria-label="Detener respuesta"
-              className="absolute right-2 bottom-2 rounded-lg"
+              className="absolute right-2 bottom-2 rounded-lg pointer-coarse:right-1 pointer-coarse:bottom-1"
               onClick={onStop}
             >
               <SquareIcon aria-hidden className="fill-current" />
@@ -599,7 +599,7 @@ function Chat({
               size="icon"
               aria-label="Enviar"
               disabled={!canSend}
-              className="absolute right-2 bottom-2 rounded-lg"
+              className="absolute right-2 bottom-2 rounded-lg pointer-coarse:right-1 pointer-coarse:bottom-1"
             >
               <ArrowUpIcon aria-hidden />
             </Button>

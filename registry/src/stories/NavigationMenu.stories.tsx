@@ -33,7 +33,7 @@ export const Default: Story = {
   tags: ['mobile'],
   render: (args) => (
     <header className="flex items-center justify-between gap-6 border-b pb-4">
-      <a href="#inicio" aria-label="AuraData, inicio" className="flex">
+      <a href="#inicio" aria-label="AuraData, inicio" className="flex items-center pointer-coarse:min-h-11">
         <Logo className="h-6" />
       </a>
       <NavigationMenu className="hidden md:flex" aria-label="Principal" {...args}>
