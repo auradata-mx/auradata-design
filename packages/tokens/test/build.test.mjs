@@ -106,6 +106,11 @@ test('on a touch screen the controls take a finger, and an app can turn it off',
   expect(css.split('@media (pointer: coarse) {')[0]).not.toContain('min-height: var(--touch');
 });
 
+test('antd.json sets the base background, which antd leaves pure black in dark', () => {
+  const antd = JSON.parse(read('antd.json'));
+  for (const mode of ['light', 'dark']) expect(antd[mode].token.colorBgBase).toBe(antd[mode].token.colorBgContainer);
+});
+
 test('infima.css themes Docusaurus in light and dark', () => {
   const css = read('infima.css');
   expect(css).toMatch(/:root \{[^}]*--ifm-color-primary: #2563EB;/s);

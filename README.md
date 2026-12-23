@@ -36,8 +36,8 @@ npm install @auradata/tokens
 ## Releasing the tokens
 
 A change products will see needs a changeset: `npx changeset`, pick the bump (patch for a fix, minor for a new token,
-major for a renamed or removed one) and write one line. The release workflow opens a "Version packages" pull request on
-`main`; merging it publishes the version to npm with its `CHANGELOG.md`. The workflow publishes through npm trusted
+major for a renamed or removed one) and write one line. Once it reaches `main`, the release workflow commits
+the new version with its `CHANGELOG.md`, publishes it to npm and creates the GitHub release. It publishes through npm trusted
 publishing: no npm token is stored, the package trusts `release.yml` of this repository (npmjs.com, package settings).
 
 ## Commands

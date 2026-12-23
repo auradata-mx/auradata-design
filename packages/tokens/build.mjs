@@ -715,6 +715,8 @@ const ANTD_COLORS = {
   colorSuccess: 'color-success',
   colorWarning: 'color-warning',
   colorError: 'color-error',
+  // antd's own base is pure black in dark: what a component paints with it stood out as a hole in the page.
+  colorBgBase: 'color-bg-container',
   colorBgLayout: 'color-bg-layout',
   colorBgContainer: 'color-bg-container',
   colorBgElevated: 'color-bg-elevated',
