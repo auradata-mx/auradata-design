@@ -1,5 +1,13 @@
 # @cristianruben-dev/auradata-tokens
 
+## 0.6.0
+
+### Minor Changes
+
+- [#26](https://github.com/auradata-mx/auradata-design/pull/26) [`d52bf54`](https://github.com/auradata-mx/auradata-design/commit/d52bf54a8cb3c5ad32842522137a756982ba245f) Thanks [@cristianruben-dev](https://github.com/cristianruben-dev)! - `infima.css` now dresses a whole Docusaurus site: secondary text, surfaces, the bar and its menus, the sidebar, tables, notes, code, the footer and `--ifm-color-info`, in light and dark. It also fixes the dark background, which Infima's own dark theme was overriding.
+
+- [#26](https://github.com/auradata-mx/auradata-design/pull/26) [`38d7000`](https://github.com/auradata-mx/auradata-design/commit/38d7000ca1a222e72e5c3b30ad0a7e423f1ca3d3) Thanks [@cristianruben-dev](https://github.com/cristianruben-dev)! - On a touch screen every control takes at least 44px, the size Apple and Microsoft ask for: buttons, fields, tabs and menu rows grow, and checkboxes, switches and lone icons answer around themselves without changing their look. With a mouse nothing changes. New tokens `touch-target` and `touch-dense`; an app sets `--touch-target: 0px` to turn it off. Fields also keep their text at 16px there, so iPhones do not zoom into them.
+
 ## 0.5.0
 
 ### Minor Changes
