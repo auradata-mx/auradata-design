@@ -1,5 +1,11 @@
 # @cristianruben-dev/auradata-tokens
 
+## 0.6.1
+
+### Patch Changes
+
+- [`14428c0`](https://github.com/auradata-mx/auradata-design/commit/14428c07376dd8e7a36fb695e8fef816fe30a7dd) Thanks [@cristianruben-dev](https://github.com/cristianruben-dev)! - `antd.json` sets `colorBgBase`. Without it antd paints the dark base pure black, so what uses it stood out as a hole in the gray page.
+
 ## 0.6.0
 
 ### Minor Changes
