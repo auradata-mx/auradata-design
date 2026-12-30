@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   description: siteDescription,
   icons: {
     icon: [
-      { url: '/brand/continua/favicon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/brand/continua/favicon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/brand/products/auradata-design/favicon.ico', sizes: '32x32' },
+      { url: '/brand/products/auradata-design/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
     ],
-    apple: '/brand/continua/favicon-180.png',
+    apple: '/brand/products/auradata-design/apple-touch-icon.png',
   },
 };
 

@@ -34,3 +34,22 @@ test.each(ICONS)('@auradata/tokens/assets/continua/%s is a PNG', (file) => {
   const png = readFileSync(require.resolve(`@auradata/tokens/assets/continua/${file}`));
   expect(png.subarray(1, 4).toString()).toBe('PNG');
 });
+
+const PRODUCTS = ['auradata-bi', 'auramed', 'auracampus', 'auratalent', 'auradata-sige', 'auradata-studio', 'auradata-design'];
+const read = (file) => readFileSync(require.resolve(`@auradata/tokens/assets/${file}`));
+
+test.each(PRODUCTS)('products/%s has its mark in color, for dark backgrounds and in one ink', (slug) => {
+  for (const variant of ['color', 'oscuro', 'negro', 'blanco'])
+    expect(read(`products/${slug}/isotipo-${variant}.svg`).toString()).toMatch(/^<svg/);
+  const negro = read(`products/${slug}/isotipo-negro.svg`).toString();
+  const blanco = read(`products/${slug}/isotipo-blanco.svg`).toString();
+  for (const svg of [negro, blanco]) expect(svg).not.toMatch(/#(?!000000|FFFFFF|000|fff)[0-9A-F]{3,6}/i);
+});
+
+test.each(['continua', ...PRODUCTS.map((slug) => `products/${slug}`)])('%s has every file a browser or a phone asks for', (folder) => {
+  expect(read(`${folder}/favicon.svg`).toString()).toContain('prefers-color-scheme:dark');
+  expect([...read(`${folder}/favicon.ico`).subarray(0, 6)]).toEqual([0, 0, 1, 0, 3, 0]);
+  const widths = { 'apple-touch-icon': 180, 'maskable-512': 512, 'monochrome-512': 512 };
+  for (const size of [16, 32, 48, 180, 192, 512]) widths[`favicon-${size}`] = size;
+  for (const [file, width] of Object.entries(widths)) expect(read(`${folder}/${file}.png`).readUInt32BE(16)).toBe(width);
+});

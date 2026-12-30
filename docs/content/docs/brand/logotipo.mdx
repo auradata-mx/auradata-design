@@ -19,6 +19,16 @@ export const LOGOS = [
   ['isotipo-blanco', 'Isotipo en blanco', 'El símbolo por sí solo sobre fondo oscuro.', true],
 ]
 
+export const PRODUCTS = [
+  ['auradata-bi', 'AuraData BI', 'Barras que suben, cortadas por una curva.'],
+  ['auramed', 'AuraMed', 'La cruz, con una mitad para la farmacia y otra para el consultorio.'],
+  ['auracampus', 'AuraCampus', 'El birrete.'],
+  ['auratalent', 'AuraTalent', 'Una persona con los brazos en alto.'],
+  ['auradata-sige', 'AuraData SIGE', 'El voto: una marca que sale del círculo.'],
+  ['auradata-studio', 'AuraData Studio', 'El lienzo y el cursor.'],
+  ['auradata-design', 'AuraData Design', 'La punta de una pluma.'],
+]
+
 ## Una marca, distintas composiciones
 
 Usa la versión horizontal como primera opción. Elige la vertical o el isotipo según el espacio y el contexto. En código, usa el componente `Logo`: `variant="auto"` pone la versión a color en claro y la blanca en oscuro.
@@ -81,3 +91,38 @@ Revisa siempre el tamaño real: a 16 px los pequeños cortes de la órbita pier
     </div>
   ))}
 </div>
+
+El `favicon.svg` sigue el modo claro u oscuro del navegador por sí solo. `favicon.ico` es para los navegadores que no leen SVG.
+
+## Un ícono para cada producto
+
+AuraData usa Continua. Cada producto tiene su propio ícono, con la paleta de la marca y los mismos cortes y curvas.
+
+<div className="not-prose my-8 grid gap-4 md:grid-cols-2">
+  {PRODUCTS.map(([slug, name, idea]) => (
+    <article key={slug} className="overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="grid grid-cols-2">
+        {['color', 'negro', 'oscuro', 'blanco'].map((variant, i) => (
+          <div key={variant} className="flex h-28 items-center justify-center" style={{ background: i > 1 ? 'var(--aura-brand-night)' : theme.light.background }}>
+            <img src={`/brand/products/${slug}/isotipo-${variant}.svg`} alt={`${name}, ${variant}`} className="size-14" />
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-border p-5">
+        <h3 className="font-semibold">{name}</h3>
+        <p className="mt-1 text-sm text-muted-foreground">{idea}</p>
+        <p className="mt-3 font-mono text-xs break-all text-muted-foreground">packages/tokens/assets/products/{slug}</p>
+      </div>
+    </article>
+  ))}
+</div>
+
+| Archivo | Para qué |
+| --- | --- |
+| `isotipo-color.svg`, `isotipo-oscuro.svg` | El ícono a color, sobre fondo claro y sobre fondo oscuro |
+| `isotipo-negro.svg`, `isotipo-blanco.svg` | A una tinta |
+| `favicon.svg`, `favicon.ico`, `favicon-*.png` | La pestaña del navegador |
+| `apple-touch-icon.png` | La pantalla de inicio de iPhone y iPad |
+| `maskable-512.png`, `monochrome-512.png` | El manifest, para Android y Chrome |
+
+Los dibujos viven en `packages/tokens/scripts/product-icons.mjs`; `npm run icons -w @auradata/tokens` vuelve a crear todos los archivos.
